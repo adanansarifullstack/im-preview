@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irina Meier: the issue</title>
+<meta name="description" content="Irina Meier is a model, professional cosplayer and performer. This issue: her characters, her membership, her calendars and her photobook.">
+<meta name="author" content="Adan Ansari">
+<link rel="icon" href="../assets/brand/favicon.ico">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #e2e2e2; --surface: #d6d6d6; --ink: #7d0c14; --muted: #7a4a4e;
+  --field: #7d0c14; --field-ink: #e2e2e2; --field-muted: #d9a4a8;
+  --font: 'Clash Grotesk', 'Arial Narrow', Arial, sans-serif;
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.4rem + 1.6vw, 2.75rem);
+  --step-name: 21vw;
+  --margin: clamp(16px, 2.2vw, 32px);
+  --pad: clamp(20px, 4.4vw, 72px);
+  --section: clamp(120px, 13vw, 200px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: var(--step-body); line-height: 1.4; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button, summary { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+::selection { background: var(--ink); color: var(--bg); }
+h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 0.95; text-wrap: balance; }
+p { text-wrap: pretty; }
+.head { font-size: var(--step-head); }
+.lead { font-size: var(--step-lead); line-height: 1.3; letter-spacing: -0.01em; }
+.small { font-size: var(--step-small); line-height: 1.45; }
+.u { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.2em; transition: text-decoration-color 180ms ease; }
+@media (hover: hover) { .u:hover { text-decoration-color: transparent; } }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 500; white-space: nowrap; transition: transform 140ms var(--ease-out), background-color 180ms ease, color 180ms ease; }
+.button:active { transform: scale(0.97); }
+@media (hover: hover) { .button:hover { background: #5e0910; } }
+.spread .button, .foot .button { background: var(--field-ink); color: var(--field); }
+@media (hover: hover) { .spread .button:hover { background: #ffffff; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* rolling links: the word rolls up and is replaced by itself */
+.roll { display: inline-block; height: 1.3em; overflow: hidden; line-height: 1.3; text-decoration: none; vertical-align: top; }
+.roll > span { display: block; position: relative; transition: transform 380ms var(--ease-out); }
+.roll > span::after { content: attr(data-t) / ""; position: absolute; left: 0; top: 100%; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .roll:hover > span { transform: translateY(-100%); } }
+
+/* ---------- the spread: a stage that never moves, a column that does ---------- */
+.spread { position: relative; background: var(--field); color: var(--field-ink); }
+.stage { position: sticky; top: 0; z-index: 2; height: 44svh; padding: 12px; background: var(--field); }
+.frame { position: relative; height: 100%; overflow: hidden; background: var(--surface); }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 22%; opacity: 0; transition: opacity 300ms ease; }
+.frame img.is-on { opacity: 1; }
+.frame img.cut { object-fit: contain; object-position: 50% 100%; }
+/* a neutral scrim under the name where it crosses the photograph */
+.scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 42%; pointer-events: none; background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)); } /* taste-skill-ignore: neutral scrim under the name on the photograph */
+.stage-cap { display: none; }
+
+.pnav { position: absolute; z-index: 4; top: 24px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: flex-start; }
+.menu summary { list-style: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; background: var(--field); color: var(--field-ink); font-weight: 500; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu nav { display: grid; gap: 4px; margin-top: 4px; padding: 16px 18px; background: var(--field); }
+.menu nav a { padding: 6px 0; text-decoration: none; font-size: var(--step-lead); }
+.nav { display: none; }
+
+.hero { display: flex; flex-direction: column; padding: 0 var(--margin) 8px; }
+.name { order: -1; position: relative; z-index: 3; margin: -9vw 0 0 -0.04em; font-size: var(--step-name); line-height: 0.82; letter-spacing: -0.045em; white-space: nowrap; }
+.name .ch { display: inline-block; }
+.hero-copy { margin-top: 24px; max-width: 34ch; }
+.cover-line { margin-top: 16px; }
+.cover-line b { color: var(--field-ink); font-weight: 500; }
+.cover-line:focus { outline: none; }
+
+.col-sec { padding: var(--section) var(--margin) 0; scroll-margin-top: 46svh; }
+.contents .hint { margin-top: 20px; max-width: 40ch; }
+.toc { margin-top: 40px; }
+.row-btn { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; min-height: 56px; padding: 12px 0; font-size: var(--step-lead); color: var(--field-muted); transition: color 200ms ease; }
+.row-when { flex: none; font-size: var(--step-small); font-variant-numeric: tabular-nums; }
+.row.is-active .row-btn, .row.is-open .row-btn { color: var(--field-ink); }
+.row-more p { max-width: 34ch; }
+.row-more .to-cover { display: inline-block; margin: 10px 0 22px; padding: 6px 0; font-weight: 500; }
+.js .row-more { display: none; }
+.js .row.is-open .row-more { display: block; }
+@media (prefers-reduced-motion: no-preference) { .js .row.is-open .row-more > div { animation: open 420ms var(--ease-out); } }
+@keyframes open { from { opacity: 0; transform: translateY(-8px); } }
+
+.ledger { padding-bottom: var(--section); }
+.led-title { font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.01em; }
+.ledger-groups { margin-top: 32px; }
+.grp + .grp { margin-top: 28px; }
+.led { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; width: 100%; min-height: 52px; padding: 8px 0; align-items: baseline; }
+.led .k { grid-row: 2; font-size: var(--step-small); color: var(--field-muted); }
+.led .y { font-size: var(--step-small); font-variant-numeric: tabular-nums; text-align: right; color: var(--field-muted); }
+.led .n::before { content: ""; display: inline-block; width: 0; height: 0.5em; margin-right: 0; background: var(--field-ink); transition: width 250ms var(--ease-out), margin-right 250ms var(--ease-out); }
+.ledger li.is-active .led .n { font-weight: 500; }
+.ledger li.is-active .led .n::before { width: 0.5em; margin-right: 0.4em; }
+
+@media (min-width: 48em) {
+  :root { --step-name: clamp(120px, 15vw, 260px); }
+  .spread { display: grid; grid-template-columns: 47vw minmax(0, 1fr); align-items: start; }
+  .stage { height: 100svh; padding: 20px 0 20px 20px; }
+  .stage-cap { display: block; position: absolute; z-index: 1; left: 16px; top: 16px; padding: 8px 12px; background: var(--field); color: var(--field-ink); font-size: var(--step-small); }
+  .pnav { display: none; }
+  .nav { display: flex; position: absolute; top: 28px; right: var(--margin); align-items: center; gap: 28px; }
+  .hero { display: block; position: relative; z-index: 3; height: 100svh; min-height: 640px; padding: 0; }
+  .hero-copy { position: absolute; top: 44%; left: var(--pad); right: var(--pad); margin: 0 auto; max-width: 26ch; }
+  .name { position: absolute; right: var(--margin); bottom: 40px; margin: 0; }
+  .col-sec { padding: var(--section) var(--pad) 0; max-width: calc(52ch + 2 * var(--pad)); scroll-margin-top: 0; }
+  .led { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; }
+  .led .k { grid-row: auto; }
+}
+
+/* ---------- every photograph: the dense sheet ---------- */
+.sheet { padding: var(--section) 10px 0; }
+.sheet-top { display: grid; gap: 24px; margin-bottom: 48px; }
+.feature img { width: 100%; }
+.feature figcaption, .tile figcaption { margin-top: 6px; font-size: var(--step-small); line-height: 1.3; }
+.masonry { columns: 3; column-gap: 4px; }
+.tile { break-inside: avoid; margin: 0 0 14px; }
+.tile .ph { overflow: hidden; }
+.tile img { width: 100%; background: var(--surface); transition: transform 600ms var(--ease-out); }
+.tile .from { display: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .tile:hover img { transform: scale(1.04); } }
+@media (min-width: 48em) {
+  .sheet { padding-inline: 12px; }
+  .sheet-top { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; align-items: start; margin-bottom: 64px; }
+  .feature { grid-column: 1 / 3; }
+  .sheet-say { grid-column: 5 / 7; max-width: 30ch; }
+  .masonry { columns: 4; }
+  .tile .from { display: inline; }
+}
+@media (min-width: 64em) { .masonry { columns: 6; } }
+
+/* ---------- membership: priced like a menu ---------- */
+.members { margin-top: var(--section); padding: var(--section) var(--margin) 120px; background: var(--surface); display: grid; gap: 48px; }
+.m-pic { margin-top: 32px; max-width: 420px; }
+.m-pic figcaption { margin-top: 8px; color: var(--muted); }
+.m-rhythm { margin-top: 28px; max-width: 40ch; }
+.m-side .button { margin-top: 28px; }
+.m-group + .m-group { margin-top: 40px; }
+.m-group h3 { font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+.m-items { margin-top: 18px; display: grid; gap: 22px; }
+.m-line { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.m-line .what { text-align: right; font-variant-numeric: tabular-nums; }
+.m-desc { margin-top: 2px; max-width: 36ch; color: var(--muted); }
+@media (min-width: 64em) {
+  .members { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .m-side { grid-column: 1 / 4; }
+  .m-menu { grid-column: 5 / 13; columns: 2; column-gap: 64px; }
+  .m-group { break-inside: avoid; }
+  .m-group + .m-group { margin-top: 0; padding-top: 48px; }
+  .m-group:nth-child(2) { break-before: column; padding-top: 0; }
+}
+
+/* ---------- in print: one band of unequal panels ---------- */
+.print { padding-top: var(--section); }
+.print h2 { margin: 0 var(--margin) 40px; }
+.band { display: grid; grid-template-columns: repeat(100, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; height: 84svh; }
+.panel { position: relative; overflow: hidden; min-width: 0; background: var(--surface); }
+.panel img { width: 100%; height: 100%; object-fit: cover; }
+.panel:nth-child(1) { grid-column: 1 / 65; } .panel:nth-child(2) { grid-column: 65 / 101; }
+.panel:nth-child(3) { grid-column: 1 / 37; } .panel:nth-child(4) { grid-column: 37 / 101; }
+.panel-title { position: absolute; left: 0; top: 0; padding: 12px 16px; max-width: 80%; font-size: var(--step-lead); line-height: 1.3; color: var(--field-ink); background: var(--field); }
+.print-notes { display: grid; gap: 16px; margin: 20px var(--margin) 0; max-width: 50ch; }
+.print-notes .links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+@media (min-width: 48em) {
+  .print h2 { margin: 0 0 64px calc(100% / 6); }
+  .band { display: flex; height: 68svh; }
+  .panel { flex: var(--g) 1 0; transition: flex-grow 500ms var(--ease-out); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .panel:hover { flex-grow: 6; } }
+  .print-notes { margin-left: calc(100% / 6); }
+}
+
+/* ---------- press: plain names in columns ---------- */
+.press { padding: var(--section) var(--margin) 120px; display: grid; gap: 32px; }
+.press-cols { columns: 2; column-gap: 20px; line-height: 1.5; }
+.press-group { break-inside: avoid; margin-bottom: 1.2em; }
+.press-group .kind { color: var(--muted); }
+.press-group a { text-decoration: none; }
+@media (hover: hover) { .press-group a:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.2em; } }
+@media (min-width: 64em) {
+  .press { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  .press h2 { grid-column: 1 / 4; }
+  .press-cols { grid-column: 5 / 13; columns: 4; column-gap: 32px; }
+}
+
+/* ---------- contact: a sentence, a portrait, two links ---------- */
+.contact { padding: 40px var(--margin) 120px; display: grid; grid-template-columns: 96px 1fr; gap: 24px 20px; }
+.c-say { grid-column: 1 / -1; font-size: var(--step-lead); max-width: 26ch; }
+.c-pic img { width: 96px; height: 96px; object-fit: contain; object-position: 50% 100%; background: var(--surface); }
+.c-q { font-weight: 500; }
+.c-links p + p { margin-top: 8px; }
+.c-note { margin-top: 16px; color: var(--muted); }
+@media (min-width: 64em) {
+  .contact { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-top: 160px; align-items: start; }
+  .c-say { grid-column: 1 / 6; }
+  .c-pic { grid-column: 8 / 10; }
+  .c-pic img { width: 160px; height: 160px; }
+  .c-links { grid-column: 10 / 13; }
+}
+
+/* ---------- footer: a single quiet line on the red ---------- */
+.foot { padding: 20svh var(--margin) 24px; background: var(--field); color: var(--field-ink); }
+.credit { max-width: 72ch; color: var(--field-muted); }
+.line { margin-top: 40px; display: grid; gap: 8px; }
+.line nav { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.line .r { color: var(--field-muted); }
+@media (min-width: 48em) { .foot { padding-top: 30svh; } .line { grid-template-columns: 1fr auto 1fr; align-items: baseline; gap: 24px; } .line .r { text-align: right; } }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-rise] { opacity: 0; transform: translateY(18px); animation: rise 800ms var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 90ms + 500ms); }
+  .js .name .ch { opacity: 0; transform: translateY(0.25em); animation: rise 900ms var(--ease-out) forwards; animation-delay: calc(var(--i) * 45ms + 150ms); }
+  .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+  .frame img.is-on { animation: drift 10s ease-out both; }
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.06); } }
+/* signature: the name settles as the cover leaves */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .name { transform-origin: 100% 100%; animation: settle linear both; animation-timeline: scroll(root block); animation-range: 0 100vh; }
+    .scrim { animation: unscrim linear both; animation-timeline: scroll(root block); animation-range: 0 100vh; }
+  }
+}
+@keyframes settle { to { transform: scale(0.93); } }
+@keyframes unscrim { to { opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="spread" id="top">
+  <figure class="stage">
+    <div class="frame" id="frame">
+      <img class="is-on" src="../assets/photos/web/vgtimes-2026-10-talia-yang-1600.webp" srcset="../assets/photos/web/vgtimes-2026-10-talia-yang-800.webp 640w, ../assets/photos/web/vgtimes-2026-10-talia-yang-1600.webp 1280w" sizes="(min-width: 48em) 47vw, 100vw" width="1280" height="1600" alt="Irina Meier as Talia Yang from Cyberpunk: Edgerunners, with long pink hair and a black face mask under blue and pink neon tubes" fetchpriority="high">
+      <span class="scrim" aria-hidden="true"></span>
+      <figcaption class="stage-cap" id="stage-cap">Talia Yang, Cyberpunk: Edgerunners Season 2</figcaption>
+    </div>
+  </figure>
+
+  <div class="column">
+    <header class="hero">
+      <div class="pnav">
+        <details class="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Sections">
+            <a href="#contents">Contents</a>
+            <a href="#characters">Characters</a>
+            <a href="#membership">Membership</a>
+            <a href="#shop">Shop</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </details>
+        <a class="button" href="https://www.patreon.com/irinemeier">Join on Patreon</a>
+      </div>
+      <nav class="nav" aria-label="Sections">
+        <a class="roll" href="#contents"><span data-t="Contents">Contents</span></a>
+        <a class="roll" href="#membership"><span data-t="Membership">Membership</span></a>
+        <a class="roll" href="#shop"><span data-t="Shop">Shop</span></a>
+        <a class="roll" href="#contact"><span data-t="Contact">Contact</span></a>
+        <a class="button" href="https://www.patreon.com/irinemeier">Join on Patreon</a>
+      </nav>
+      <div class="hero-copy">
+        <p class="lead" data-rise style="--i:0">Model, professional cosplayer, performer and just your superhero.</p>
+        <p class="cover-line" id="cover-line" tabindex="-1" data-rise style="--i:1">On the cover: <b id="cover-name">Talia Yang</b>, <span id="cover-what">Cyberpunk: Edgerunners Season 2, October 2026</span>. <a class="u" href="#contents">Choose another</a></p>
+      </div>
+      <h1 class="name" id="name">irina meier</h1>
+    </header>
+
+    <section class="col-sec contents" id="contents" aria-labelledby="contents-title">
+      <h2 class="head" id="contents-title" data-reveal>In this issue</h2>
+      <p class="hint" data-reveal style="--i:1">Each character takes the stage as you reach her. Open one to put her on the cover.</p>
+      <ul class="toc" id="toc"></ul>
+      <noscript><p>Her monthly sets are on <a class="u" href="https://www.patreon.com/irinemeier">Patreon</a>.</p></noscript>
+    </section>
+
+    <section class="col-sec ledger" id="characters" aria-labelledby="led-title">
+      <h2 class="led-title" id="led-title" data-reveal>Every character</h2>
+      <div class="ledger-groups" id="ledger"></div>
+    </section>
+  </div>
+</div>
+
+<main>
+  <section class="sheet" id="photographs" aria-labelledby="sheet-title">
+    <h2 class="sr-only" id="sheet-title">Every photograph</h2>
+    <div class="sheet-top">
+      <figure class="feature" data-reveal>
+        <img src="../assets/photos/web/cog-2021-featured-800.webp" srcset="../assets/photos/web/cog-2021-featured-800.webp 800w, ../assets/photos/web/cog-2021-featured-1600.webp 890w" sizes="(min-width: 48em) 33vw, 100vw" width="890" height="520" alt="Irina Meier as Lara Croft, crawling along a sandy ridge" loading="lazy">
+        <figcaption>Lara Croft, Tomb Raider</figcaption>
+      </figure>
+      <p class="sheet-say lead" data-reveal style="--i:1">Every public photograph in this issue, in one place. The full sets are for members.</p>
+    </div>
+    <div class="masonry" id="masonry"></div>
+  </section>
+
+  <section class="members" id="membership" aria-labelledby="m-title">
+    <div class="m-side">
+      <h2 class="head" id="m-title" data-reveal>The membership</h2>
+      <figure class="m-pic" data-reveal style="--i:1">
+        <img src="../assets/photos/web/2020-patreon-promo-800.webp" srcset="../assets/photos/web/2020-patreon-promo-800.webp 800w, ../assets/photos/web/2020-patreon-promo-1600.webp 1200w" sizes="(min-width: 64em) 24vw, 90vw" width="1200" height="750" alt="Three of her characters side by side, from her 2020 Patreon promotion" loading="lazy">
+        <figcaption class="small">From her 2020 Patreon page.</figcaption>
+      </figure>
+      <p class="m-rhythm" id="m-rhythm" data-reveal style="--i:2"></p>
+      <a class="button" href="https://www.patreon.com/irinemeier" data-reveal style="--i:3">Join on Patreon</a>
+    </div>
+    <div class="m-menu" id="m-menu"></div>
+  </section>
+
+  <section class="print" id="shop" aria-labelledby="shop-title">
+    <h2 class="head" id="shop-title" data-reveal>In print</h2>
+    <div class="band" data-reveal style="--i:1">
+      <figure class="panel" style="--g:5">
+        <img src="../assets/photos/web/2020-etsy-calendar-3-800.webp" srcset="../assets/photos/web/2020-etsy-calendar-3-800.webp 566w, ../assets/photos/web/2020-etsy-calendar-3-1600.webp 794w" sizes="(min-width: 48em) 42vw, 64vw" width="794" height="1123" alt="Cover of her 2020 cosplay calendar" loading="lazy">
+        <figcaption class="panel-title">Printed calendars</figcaption>
+      </figure>
+      <figure class="panel" style="--g:2"><img src="../assets/photos/web/2026-09-shani-theme-800.webp" width="640" height="800" alt="Irina Meier as Shani from The Witcher 3, in a candlelit tavern holding a wooden tankard" loading="lazy" style="object-position:50% 30%"></figure>
+      <figure class="panel" style="--g:3"><img src="../assets/photos/web/vgtimes-2023-04-triss-1-800.webp" width="640" height="800" alt="Irina Meier as Triss Merigold in a tooled leather bodice, by a candle sconce in a tavern" loading="lazy" style="object-position:50% 25%"></figure>
+      <figure class="panel" style="--g:2"><img src="../assets/photos/web/cog-2021-im15-800.webp" width="800" height="533" alt="Irina Meier in a steampunk corset beside a vintage typewriter. Photo by Aleksey Vododokhov" loading="lazy" style="object-position:66% 40%"></figure>
+    </div>
+    <div class="print-notes" data-reveal style="--i:2">
+      <p>Shown: the cover of her 2020 calendar, and three of her photographs. The 2027 Wall Calendars and UNIT NO.2, her hardcover photobook, have just launched, and patrons get up to 30% off. Signed prints and postcards are in her Etsy shop.</p>
+      <p class="links"><a class="u" href="https://www.patreon.com/irinemeier">Calendars and photobook on Patreon</a><a class="u" href="https://www.etsy.com/shop/IrinaMeierStore">Her Etsy shop</a></p>
+    </div>
+  </section>
+
+  <section class="press" id="press" aria-labelledby="press-title">
+    <h2 class="head" id="press-title" data-reveal>In the press</h2>
+    <div class="press-cols" id="press-cols" data-reveal style="--i:1"></div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="c-title">
+    <h2 class="sr-only" id="c-title">Contact</h2>
+    <p class="c-say" data-reveal>For shoots, appearances and collaborations, write to her booking address.</p>
+    <figure class="c-pic" data-reveal style="--i:1"><img src="../assets/photos/web/2020-cutout-just-me-800.webp" width="375" height="550" alt="Irina Meier in a navy polka dot dress, holding her glasses" loading="lazy"></figure>
+    <div class="c-links" data-reveal style="--i:2">
+      <p class="c-q">Booking or a question?</p>
+      <p><a class="u" href="mailto:booking@irinameier.com?subject=Booking%20enquiry">booking@irinameier.com</a></p>
+      <p><a class="u" href="https://www.instagram.com/irine_meier/">Instagram, @irine_meier</a></p>
+      <p class="c-note small">Members can also message her on Patreon.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="credit small">Concept preview. Photos are publicly available images of Irina Meier, used until she supplies or approves originals. Where each one came from is listed in <a class="u" href="../SOURCES.csv">SOURCES.csv</a>.</p>
+  <div class="line small">
+    <span>Irina Meier, the issue</span>
+    <nav aria-label="Elsewhere">
+      <a class="u" href="https://www.instagram.com/irine_meier/">Instagram</a>
+      <a class="u" href="https://www.patreon.com/irinemeier">Patreon</a>
+      <a class="u" href="https://www.etsy.com/shop/IrinaMeierStore">Etsy</a>
+      <a class="u" href="https://www.youtube.com/channel/UC84Q7fDP_ICrpojUSs4_nDA">YouTube</a>
+    </nav>
+    <span class="r">&copy; 2026 Irina Meier</span>
+  </div>
+</footer>
+
+<script src="../shared/content.js"></script>
+<script>
+(() => {
+  const IM = window.IM, P = '../assets/photos/web/';
+  const byId = Object.fromEntries(IM.looks.map((l) => [l.id, l]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const yr = (l) => (l.when.match(/\d{4}(-\d{2})?/) || [''])[0];
+  const kind = (l) => l.confirmed === false ? (l.from === 'Character to confirm' ? l.from : `${l.from}, to confirm`) : l.from;
+  const w800 = (o) => Math.round(o.w * Math.min(1, 800 / Math.max(o.w, o.h)));
+  const imgTag = (o, sizes) => {
+    const style = o.portraitOnly ? `aspect-ratio:4/5;object-fit:cover;object-position:${o.focus}` : (o.focus ? `object-position:${o.focus}` : '');
+    const set = o.cutout ? '' : ` srcset="${P}${o.img}-800.webp ${w800(o)}w, ${P}${o.img}-1600.webp ${o.w}w" sizes="${sizes}"`;
+    return `<img src="${P}${o.img}-800.webp"${set} width="${o.w}" height="${o.h}" alt="${o.alt}" loading="lazy" decoding="async"${style ? ` style="${style}"` : ''}>`;
+  };
+
+  /* ---------- the stage ---------- */
+  const frame = document.getElementById('frame'), cap = document.getElementById('stage-cap'), scrim = frame.querySelector('.scrim');
+  const shown = { talia: frame.querySelector('img') };
+  let cur = 'talia', cover = 'talia';
+  const show = (id) => {
+    const l = byId[id];
+    if (!l || id === cur) return;
+    cur = id;
+    cap.textContent = [l.name, l.confirmed === false ? '' : l.from].filter(Boolean).join(', ');
+    let im = shown[id];
+    if (!im) {
+      im = document.createElement('img');
+      if (l.cutout) { im.className = 'cut'; im.src = `${P}${l.img}-800.webp`; }
+      else { im.srcset = `${P}${l.img}-800.webp ${w800(l)}w, ${P}${l.img}-1600.webp ${l.w}w`; im.sizes = '(min-width: 48em) 47vw, 100vw'; im.src = `${P}${l.img}-1600.webp`; }
+      im.width = l.w; im.height = l.h; im.alt = l.alt; im.decoding = 'async';
+      if (l.focus) im.style.objectPosition = l.focus;
+      frame.insertBefore(im, scrim);
+      shown[id] = im;
+    }
+    const swap = () => {
+      if (cur !== id) return;
+      Object.values(shown).forEach((x) => { const on = x === im; x.classList.toggle('is-on', on); x.setAttribute('aria-hidden', String(!on)); });
+    };
+    if (im.complete && im.naturalWidth) swap(); else im.addEventListener('load', swap, { once: true });
+  };
+
+  /* ---------- in this issue ---------- */
+  const CONTENTS = [
+    ['talia', 'From Cyberpunk: Edgerunners Season 2. Her October set, which VGTimes put among the best cosplay of the month.'],
+    ['shani', 'From The Witcher 3. Her September set: a candlelit tavern and a wooden tankard.'],
+    ['daenerys', "From Game of Thrones. Her July set, picked for VGTimes' best cosplay of summer 2026."],
+    ['blazer', "From Dispatch. In VGTimes' best cosplay of February and March 2026."],
+    ['boa', 'From One Piece. Her third One Piece character, after Nami and Nico Robin.'],
+    ['karlach', "From Baldur's Gate 3. In VGTimes' best cosplay of winter 2024-25."],
+    ['triss', 'From The Witcher 3. AIPT covered her Triss in 2018, VGTimes in 2023.'],
+    ['lara', "From Tomb Raider. The lead photograph of COGconnected's 2021 feature on her work."]
+  ];
+  const toc = document.getElementById('toc');
+  toc.innerHTML = CONTENTS.map(([id, d]) => {
+    const l = byId[id];
+    return `<li class="row" data-id="${id}">
+      <button class="row-btn" type="button" aria-expanded="false" aria-controls="d-${id}"><span class="row-name">${l.name}</span><span class="row-when">${l.when}</span></button>
+      <div class="row-more" id="d-${id}"><div><p>${d}</p><button class="to-cover u" type="button" data-cover="${id}">Put ${l.name} on the cover</button></div></div>
+    </li>`;
+  }).join('');
+
+  /* ---------- every character ---------- */
+  const groups = {};
+  IM.looks.forEach((l) => { const y = yr(l); (groups[y] = groups[y] || []).push(l); });
+  const order = Object.keys(groups).sort((a, b) => (parseInt(b, 10) || 0) - (parseInt(a, 10) || 0));
+  document.getElementById('ledger').innerHTML = order.map((y) => `<ul class="grp">${groups[y].map((l) => `
+    <li data-id="${l.id}"><button class="led" type="button" aria-label="Show ${l.name} on the stage"><span class="n">${l.name}</span><span class="k">${kind(l)}</span><span class="y">${yr(l) || l.when}</span></button></li>`).join('')}</ul>`).join('');
+
+  /* ---------- active row, open row, cover ---------- */
+  const rows = [...document.querySelectorAll('.toc [data-id], #ledger [data-id]')];
+  const setActive = (id) => { rows.forEach((r) => r.classList.toggle('is-active', r.dataset.id === id)); show(id); };
+  const open = (li) => {
+    toc.querySelectorAll('.row').forEach((r) => { const on = r === li && !r.classList.contains('is-open'); r.classList.toggle('is-open', on); r.querySelector('.row-btn').setAttribute('aria-expanded', String(on)); });
+  };
+  const coverName = document.getElementById('cover-name'), coverWhat = document.getElementById('cover-what'), coverLine = document.getElementById('cover-line');
+  const setCover = (id, quiet) => {
+    const l = byId[id];
+    cover = id;
+    coverName.textContent = l.name;
+    coverWhat.textContent = [l.confirmed === false ? '' : l.from, l.when].filter(Boolean).join(', ');
+    setActive(id);
+    if (!quiet) { document.getElementById('top').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); coverLine.focus({ preventScroll: true }); }
+  };
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-cover]');
+    if (c) { setCover(c.dataset.cover); return; }
+    const r = e.target.closest('.row-btn, .led');
+    if (r) { const li = r.closest('[data-id]'); setActive(li.dataset.id); if (r.classList.contains('row-btn')) open(li); }
+  });
+  rows.forEach((r) => {
+    if (hover) r.addEventListener('pointerenter', () => setActive(r.dataset.id));
+    r.addEventListener('focusin', () => setActive(r.dataset.id));
+  });
+  if ('IntersectionObserver' in window) {
+    const line = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) setActive(en.target.dataset.id); }), { rootMargin: '-49% 0px -50% 0px' });
+    rows.forEach((r) => line.observe(r));
+    new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) setActive(cover); }), { threshold: 0.5 }).observe(document.querySelector('.hero'));
+  }
+
+  /* ---------- every photograph ---------- */
+  const photos = IM.looks.flatMap((l) => [l, ...(l.more || []).map((m) => ({ ...m, name: l.name, from: l.from, confirmed: l.confirmed }))]).filter((p) => p !== byId.lara);
+  document.getElementById('masonry').innerHTML = photos.map((p) => `<figure class="tile"><div class="ph">${imgTag(p, '(min-width: 64em) 16vw, (min-width: 48em) 25vw, 33vw')}</div><figcaption>${p.name}<span class="from">, ${kind(p) || 'her own look'}</span></figcaption></figure>`).join('');
+
+  /* ---------- membership ---------- */
+  const SHORT = { Silver: 'A few photos', Gold: 'A few photos', Platinum: '7 photos', Sapphire: '30+ photos', Diamond: 'Full shoot, past shoots', Legendary: 'Full shoot, past shoots' };
+  const t = IM.patreon.tiers, item = (name, what, desc) => `<li><div class="m-line"><span>${name}</span><span class="what">${what}</span></div>${desc ? `<p class="m-desc">${desc}.</p>` : ''}</li>`;
+  document.getElementById('m-menu').innerHTML = `
+    <div class="m-group" data-reveal><h3>Every month</h3><ul class="m-items">${t.slice(0, 4).map((x) => item(x.name, SHORT[x.name], x.gets)).join('')}</ul></div>
+    <div class="m-group" data-reveal style="--i:1"><h3>Every month, and the sets before</h3><ul class="m-items">${t.slice(4).map((x) => item(x.name, SHORT[x.name], x.gets)).join('')}</ul></div>
+    <div class="m-group" data-reveal style="--i:2"><h3>Also for members</h3><ul class="m-items">${IM.patreon.perks.map((p) => item(p, '', '')).join('')}</ul></div>`;
+  document.getElementById('m-rhythm').textContent = `${IM.patreon.rhythm} ${IM.patreon.deadline} ${IM.patreon.delivery}`;
+
+  /* ---------- press ---------- */
+  const outlets = [];
+  IM.press.forEach((p) => { let o = outlets.find((x) => x.name === p.outlet); if (!o) outlets.push(o = { name: p.outlet, items: [] }); o.items.push(p); });
+  document.getElementById('press-cols').innerHTML = outlets.map((o) => `<ul class="press-group"><li class="kind">${o.name}</li>${o.items.map((p) => `<li><a href="${p.href}">${p.about}</a></li>`).join('')}</ul>`).join('');
+
+  /* ---------- the name, letter by letter ---------- */
+  const h1 = document.getElementById('name');
+  if (!reduce) {
+    const text = h1.textContent;
+    h1.innerHTML = `<span class="sr-only">Irina Meier</span><span aria-hidden="true">${[...text].map((c, i) => c === ' ' ? ' ' : `<span class="ch" style="--i:${i}">${c}</span>`).join('')}</span>`;
+  }
+
+  /* ---------- reveal once on scroll ---------- */
+  const targets = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    targets.forEach((x) => io.observe(x));
+  } else targets.forEach((x) => x.classList.add('is-in'));
+
+  /* ---------- self-check: open the page with #selftest ---------- */
+  if (location.hash === '#selftest') {
+    const all = IM.looks.flatMap((l) => [l, ...(l.more || [])]);
+    console.assert(document.querySelectorAll('#masonry img').length + 1 === all.length, 'every photograph is on the sheet, Lara as the feature');
+    console.assert(CONTENTS.every(([id]) => byId[id] && byId[id].when), 'every contents row has a look and a date');
+    console.assert(document.querySelectorAll('#ledger [data-id]').length === IM.looks.length, 'every look is in the ledger');
+    setCover('shani', true);
+    console.assert(cover === 'shani' && coverName.textContent === 'Shani' && cur === 'shani', 'a new cover updates the cover line and the stage');
+    setCover('talia', true);
+    console.log('selftest done');
+  }
+})();
+</script>
+</body>
+</html>

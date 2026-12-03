@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irina Meier: character select</title>
+<meta name="description" content="Choose a character: Irina Meier's latest sets on a ring you turn as you scroll, from Talia Yang to Triss Merigold, with her monthly deadline, her prints and every character she has played.">
+<meta name="author" content="Adan Ansari">
+<link rel="icon" href="../assets/brand/favicon.ico">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700&family=Funnel+Sans:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* the dark of a studio, with the magenta of her hair and the blue of the tubes from her October set */
+  --bg: #09080b; --surface: #141218; --raise: #1d1a22; --ink: #f5f2f4; --muted: #aaa3ad; --line: rgba(245, 242, 244, 0.14);
+  --accent: #ff3db1; --accent-ink: #09080b; --cool: #38baef;
+  --display: 'Funnel Display', 'Arial Narrow', Arial, sans-serif;
+  --text: 'Funnel Sans', Arial, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, Consolas, monospace;
+  --step-mono: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2.25rem, 1.4rem + 3.4vw, 5rem);
+  --step-say: clamp(1.75rem, 1.1rem + 2.6vw, 3.75rem);
+  --margin: clamp(16px, 2.2vw, 32px);
+  --section: clamp(120px, 13vw, 200px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--text); font-size: var(--step-body); line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, figure, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; line-height: 0.95; text-wrap: balance; }
+p { text-wrap: pretty; }
+.head { font-size: var(--step-head); }
+.lead { font-size: var(--step-lead); line-height: 1.35; }
+.small { font-size: var(--step-small); line-height: 1.45; }
+.mono { font-family: var(--mono); font-size: var(--step-mono); letter-spacing: 0.02em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+.u { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.2em; transition: text-decoration-color 180ms ease; }
+@media (hover: hover) { .u:hover { text-decoration-color: transparent; } }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--accent); color: var(--accent-ink); font-weight: 500; text-decoration: none; white-space: nowrap; transition: transform 140ms var(--ease-out), background-color 180ms ease; }
+.button:active { transform: scale(0.97); }
+@media (hover: hover) { .button:hover { background: #ff6cc4; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- the select: her latest characters on a ring the scroll turns ---------- */
+.select { position: relative; height: 320svh; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: clamp(800px, 100vw, 1600px); perspective-origin: 50% 46%;
+  background: radial-gradient(56% 46% at 50% 56%, rgba(255, 61, 177, 0.16), rgba(255, 61, 177, 0) 70%), radial-gradient(36% 34% at 12% 16%, rgba(56, 186, 239, 0.13), rgba(56, 186, 239, 0) 70%), var(--bg); }
+#specks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bar { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px var(--margin); }
+.mark { font-family: var(--display); font-weight: 700; font-size: var(--step-lead); letter-spacing: -0.02em; text-decoration: none; }
+.nav { display: none; }
+.nav a:not(.button) { text-decoration: none; position: relative; }
+.nav a:not(.button)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 300ms var(--ease-out); }
+@media (hover: hover) { .nav a:not(.button):hover::after { transform: scaleX(1); } }
+.roles { position: absolute; z-index: 4; top: 76px; left: var(--margin); }
+.scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+/* translateZ(0) keeps the name a plane in the ring's 3D space: cards in front of it pass over it, cards behind pass under it */
+.name { position: absolute; left: 0; right: 0; top: 32%; transform: translateY(-50%) translateZ(0); text-align: center; font-size: clamp(4.5rem, 25vw, 9rem); line-height: 0.8; letter-spacing: -0.05em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+.name span { display: block; }
+.ring { position: absolute; left: 50%; top: 52%; width: 0; height: 0; transform-style: preserve-3d; --cw: 116px; --r: 200px; }
+.card { position: absolute; left: calc(var(--cw) / -2); top: calc(var(--cw) * -0.625); width: var(--cw); height: calc(var(--cw) * 1.25); transform-style: preserve-3d; transform: rotateY(var(--a)) translateZ(var(--r)); }
+.face { position: absolute; inset: 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.front { background: var(--raise); box-shadow: 0 0 0 1px var(--line); transition: box-shadow 300ms ease; }
+.front img { width: 100%; height: 100%; object-fit: cover; }
+.card.is-front .front { box-shadow: 0 0 0 2px var(--accent), 0 28px 48px rgba(0, 0, 0, 0.55); }
+.back { transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: space-between; padding: 10px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-family: var(--mono); font-size: 0.6875rem; color: var(--muted); }
+.now { position: absolute; z-index: 4; left: var(--margin); right: var(--margin); bottom: 24px; display: grid; gap: 4px; }
+.now-name { font-family: var(--display); font-weight: 700; font-size: var(--step-head); line-height: 1; letter-spacing: -0.03em; transition: opacity 200ms ease; }
+.now.swap .now-name, .now.swap #now-from { opacity: 0; }
+#now-from { transition: opacity 200ms ease; }
+.now-open { justify-self: start; margin-top: 8px; padding: 8px 0; font-weight: 500; color: var(--accent); }
+.hint { display: none; }
+@media (min-width: 48em) {
+  .name { font-size: clamp(5rem, 14.5vw, 17rem); }
+  .name span { display: inline; }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .phone-join { display: none; }
+  .now { right: auto; max-width: 46ch; bottom: 32px; }
+  .hint { display: block; position: absolute; z-index: 4; right: var(--margin); bottom: 36px; max-width: 26ch; text-align: right; }
+}
+/* without motion: the same characters, laid flat in a row */
+.flat .select { height: auto; }
+.flat .stage { position: relative; height: auto; min-height: 100svh; padding: 140px 0 32px; }
+.flat .scene { position: relative; inset: auto; }
+.flat .name { position: relative; top: auto; transform: none; }
+.flat .ring { position: relative; left: auto; top: auto; width: auto; height: auto; display: flex; gap: 12px; margin-top: 32px; padding: 0 var(--margin); overflow-x: auto; transform: none !important; }
+.flat .card { position: relative; left: auto; top: auto; flex: none; transform: none; }
+.flat .back, .flat .now, .flat .hint, .flat #specks { display: none; }
+.flat .face { position: relative; display: block; height: 100%; }
+
+/* ---------- a sentence that lights up as you read it ---------- */
+.say-sec { position: relative; height: 190svh; }
+.say { position: sticky; top: 20svh; max-width: 21ch; margin: 0 auto; padding: 0 var(--margin); font-family: var(--display); font-weight: 500; font-size: var(--step-say); line-height: 1.08; letter-spacing: -0.02em; }
+.say .w { color: rgba(245, 242, 244, 0.2); transition: color 260ms ease; }
+.say .w.on { color: var(--ink); }
+.say .w.on.hot { color: var(--accent); }
+
+/* ---------- this month: the live deadline ---------- */
+.month { margin: 0 var(--margin); display: grid; background: var(--surface); }
+.month-pic { position: relative; overflow: hidden; }
+.month-pic img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; }
+.month-pic figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 10px; background: var(--bg); }
+.month-copy { display: grid; gap: 18px; align-content: center; padding: 32px 20px 40px; }
+.count { font-family: var(--display); font-weight: 700; font-size: clamp(2.5rem, 1.5rem + 4.6vw, 6.5rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.count b { color: var(--accent); font-weight: 700; }
+.month-copy .button { justify-self: start; }
+@media (min-width: 64em) {
+  .month { grid-template-columns: 5fr 7fr; }
+  .month-pic img { height: 100%; aspect-ratio: auto; min-height: 640px; }
+  .month-copy { padding: 64px clamp(40px, 5vw, 96px); }
+}
+
+/* ---------- her latest sets: cards that stack as you scroll ---------- */
+.sets { padding: var(--section) var(--margin) 0; }
+.sets-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; margin-bottom: 40px; }
+.set { position: sticky; top: calc(72px + var(--i) * 16px); height: 76svh; margin-bottom: 12svh; }
+.set:last-child { margin-bottom: 0; }
+.set-card { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; background: var(--surface); box-shadow: 0 -24px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--line); }
+.set-card img { width: 100%; height: 100%; object-fit: cover; }
+/* the name sits at the top of each card: the next card covers a card from the bottom up */
+.set-info { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 24px 20px 96px; background: linear-gradient(to bottom, rgba(9, 8, 11, 0.9), rgba(9, 8, 11, 0)); } /* taste-skill-ignore: neutral scrim under the set name on the photograph */
+.set-top { display: grid; gap: 8px; }
+.set-name { font-family: var(--display); font-weight: 700; font-size: var(--step-head); line-height: 0.95; letter-spacing: -0.03em; }
+.set-go { margin-top: 8px; color: var(--accent); font-weight: 500; }
+.set-no { display: none; font-family: var(--display); font-weight: 700; font-size: clamp(6rem, 12vw, 14rem); line-height: 0.8; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px rgba(245, 242, 244, 0.24); }
+@media (min-width: 64em) {
+  .set-card { display: grid; grid-template-columns: 7fr 5fr; }
+  .set-info { position: static; padding: 48px; background: var(--surface); }
+  .set-no { display: block; }
+}
+.bubble { position: fixed; z-index: 20; left: 0; top: 0; display: grid; place-items: center; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 500; pointer-events: none; opacity: 0; transform: scale(0.6); transition: opacity 200ms ease, transform 300ms var(--ease-out); }
+.bubble.on { opacity: 1; transform: scale(1); }
+
+/* ---------- in print: the band of unequal panels; the chosen one widens ---------- */
+.print { padding-top: var(--section); }
+.print h2 { margin: 0 var(--margin) 40px; }
+.print-band { display: flex; flex-direction: column; height: 88svh; }
+.print-panel { position: relative; flex: var(--g) 1 0; min-height: 0; overflow: hidden; background: var(--surface); transition: flex-grow 500ms var(--ease-out); }
+.print-panel.is-open, .print-panel:focus-visible { flex-grow: 6; }
+.print-panel img { width: 100%; height: 100%; object-fit: cover; }
+.print-title { position: absolute; left: 0; top: 0; padding: 12px 16px; max-width: 80%; font-family: var(--display); font-weight: 700; font-size: var(--step-lead); line-height: 1.2; background: var(--accent); color: var(--accent-ink); }
+.print-notes { display: grid; gap: 16px; margin: 24px var(--margin) 0; max-width: 52ch; }
+.print-notes .links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+@media (min-width: 48em) {
+  .print h2, .print-notes { margin-left: calc(100% / 6); }
+  .print-band { flex-direction: row; height: 70svh; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .print-panel:hover { flex-grow: 6; } }
+}
+@media (prefers-reduced-motion: reduce) { .print-panel { transition: none; } }
+
+/* ---------- every character: an index with views and filters ---------- */
+.archive { padding: var(--section) var(--margin) 0; }
+.arch-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; }
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin: 32px 0 28px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 40px; padding: 0 14px; font-family: var(--mono); font-size: var(--step-mono); text-transform: uppercase; letter-spacing: 0.02em; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); transition: color 180ms ease, background-color 180ms ease; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+@media (hover: hover) { .chip:hover { color: var(--ink); } .chip[aria-pressed="true"]:hover { color: var(--bg); } }
+.chip sup { margin-left: 4px; font-size: 0.7em; }
+.arch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+.arch-item { display: block; width: 100%; }
+.arch-pic { display: block; overflow: hidden; background: var(--surface); }
+.arch-pic img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 600ms var(--ease-out); }
+.arch-pic img.cut { object-fit: contain; object-position: 50% 100%; }
+.arch-cap { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin-top: 10px; }
+.arch-cap .n { grid-row: span 3; }
+.arch-cap .nm { font-family: var(--text); font-size: var(--step-body); text-transform: none; letter-spacing: 0; color: var(--ink); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .arch-item:hover .arch-pic img { transform: scale(1.04); } }
+@media (min-width: 48em) { .arch { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 80em) { .arch { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.arch[data-view="list"] { grid-template-columns: 1fr; gap: 0; }
+.arch[data-view="list"] .arch-pic { display: none; }
+.arch[data-view="list"] .arch-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.arch[data-view="list"] .arch-cap { grid-template-columns: 3rem minmax(0, 1.2fr) minmax(0, 1fr) 4rem; align-items: baseline; margin: 0; }
+.arch[data-view="list"] .arch-cap .n { grid-row: auto; }
+.arch[data-view="list"] .arch-cap .yr { text-align: right; }
+@media (hover: hover) { .arch[data-view="list"] .arch-item:hover .nm { color: var(--accent); } }
+
+/* ---------- the story of one character ---------- */
+.story { width: min(980px, calc(100vw - 2 * var(--margin))); max-height: calc(100svh - 48px); padding: 0; border: 0; background: var(--surface); color: var(--ink); overflow: auto; }
+.story::backdrop { background: rgba(9, 8, 11, 0.84); }
+.story-in { display: grid; gap: 24px; padding: 20px; }
+.story-pic img { width: 100%; max-height: 62svh; object-fit: contain; background: var(--bg); }
+.story-copy { display: grid; gap: 14px; align-content: start; }
+.story-copy h2 { font-size: var(--step-head); }
+.thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.thumbs button { width: 64px; box-shadow: 0 0 0 1px var(--line); }
+.thumbs button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+.thumbs img { width: 64px; height: 80px; object-fit: cover; }
+.story-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 8px; }
+.story-act .back-btn { padding: 8px 0; color: var(--accent); font-weight: 500; }
+@media (min-width: 48em) { .story-in { grid-template-columns: 1fr 1fr; padding: 32px; } }
+
+/* ---------- press, contact, footer ---------- */
+.press { margin-top: var(--section); }
+.marquee { display: flex; overflow: hidden; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.track { flex: none; display: flex; align-items: center; gap: 0.5em; padding-right: 0.5em; font-family: var(--display); font-weight: 700; font-size: clamp(2.5rem, 1.5rem + 5vw, 7rem); letter-spacing: -0.03em; line-height: 1; white-space: nowrap; }
+.track i { width: 0.18em; height: 0.18em; background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .track { animation: run 38s linear infinite; } }
+@keyframes run { to { transform: translateX(-100%); } }
+.press-list { display: grid; gap: 10px 32px; padding: 32px var(--margin) 0; }
+.press-list a { text-decoration: none; }
+.press-list .o { display: block; }
+@media (hover: hover) { .press-list a:hover .about { text-decoration: underline; text-underline-offset: 0.2em; } }
+@media (min-width: 48em) { .press-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 80em) { .press-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.foot { padding: var(--section) var(--margin) 28px; }
+.mail { display: block; margin-top: 16px; font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 0.8rem + 6vw, 8rem); letter-spacing: -0.04em; line-height: 0.95; text-decoration: none; overflow-wrap: anywhere; transition: color 200ms ease; }
+@media (hover: hover) { .mail:hover { color: var(--accent); } }
+.foot-row { display: grid; gap: 20px; margin-top: 48px; }
+.socials { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.credit { margin-top: 64px; max-width: 72ch; color: var(--muted); }
+.legal { display: flex; justify-content: space-between; gap: 16px; margin-top: 20px; color: var(--muted); }
+@media (min-width: 64em) { .foot-row { grid-template-columns: 1fr auto; align-items: end; } }
+
+/* ---------- entrances ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+  .js [data-rise] { opacity: 0; transform: translateY(18px); animation: rise 900ms var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 110ms + 200ms); }
+  /* the name rises on `translate`, leaving its 3D `transform` alone */
+  .js .name { animation: name-in 1100ms var(--ease-out) 150ms both; }
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes name-in { from { opacity: 0; translate: 0 0.12em; } }
+</style>
+</head>
+<body>
+<section class="select" id="top" aria-labelledby="name">
+  <div class="stage" id="stage">
+    <canvas id="specks" aria-hidden="true"></canvas>
+    <header class="bar">
+      <a class="mark" href="#top">Irina Meier</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#sets">Sets</a>
+        <a href="#print">Print</a>
+        <a href="#archive">Archive</a>
+        <a href="#contact">Contact</a>
+        <a class="button" href="https://www.patreon.com/irinemeier">Join on Patreon</a>
+      </nav>
+      <a class="button phone-join" href="https://www.patreon.com/irinemeier">Join</a>
+    </header>
+    <p class="roles mono" data-rise>Model / Cosplayer / Performer</p>
+    <div class="scene">
+      <h1 class="name" id="name"><span>Irina</span> <span>Meier</span></h1>
+      <div class="ring" id="ring" role="group" aria-label="Her latest characters"></div>
+    </div>
+    <div class="now" id="now" aria-live="polite">
+      <p class="mono"><span id="now-no">01</span> / <span id="now-of">10</span></p>
+      <p class="now-name" id="now-name">Talia Yang</p>
+      <p class="mono" id="now-from">Cyberpunk: Edgerunners Season 2, October 2026</p>
+      <button class="now-open" type="button" id="now-open">Open her set</button>
+    </div>
+    <p class="hint mono">Scroll to turn the ring. Select a character to open her set.</p>
+  </div>
+  <noscript><p class="lead" style="padding:24px">Her monthly sets are on <a class="u" href="https://www.patreon.com/irinemeier">Patreon</a>.</p></noscript>
+</section>
+
+<main>
+  <section class="say-sec" aria-label="About her">
+    <p class="say" id="say">Every month she becomes someone new. Irina Meier is a model, professional cosplayer and performer who shoots one character a month. Two or three photos go public. The rest of the set goes to her members, and when the month closes, it is kept in her Secret Vault.</p>
+  </section>
+
+  <section class="month" id="month" aria-labelledby="month-title" data-reveal>
+    <figure class="month-pic">
+      <img src="../assets/photos/web/vgtimes-2026-10-talia-yang-1600.webp" srcset="../assets/photos/web/vgtimes-2026-10-talia-yang-800.webp 640w, ../assets/photos/web/vgtimes-2026-10-talia-yang-1600.webp 1280w" sizes="(min-width: 64em) 40vw, 100vw" width="1280" height="1600" alt="Irina Meier as Talia Yang from Cyberpunk: Edgerunners, with long pink hair and a black face mask under blue and pink neon tubes" loading="lazy">
+      <figcaption class="mono">Her latest public set: Talia Yang, October 2026</figcaption>
+    </figure>
+    <div class="month-copy">
+      <p class="mono" id="month-label">This month on Patreon</p>
+      <h2 class="head" id="month-title">The set closes in</h2>
+      <p class="count" id="count" role="timer" aria-live="off">0d 00h 00m 00s</p>
+      <p class="lead" id="closes">Each set closes on the last day of its month at 23:59, US Pacific time.</p>
+      <p class="muted">Every month a new themed shoot: a few photos for Silver and Gold, seven for Platinum, the full set of 30 or more for Sapphire, and the past sets too for Diamond and Legendary.</p>
+      <a class="button" href="https://www.patreon.com/irinemeier">Join on Patreon</a>
+    </div>
+  </section>
+
+  <section class="sets" id="sets" aria-labelledby="sets-title">
+    <div class="sets-head">
+      <h2 class="head" id="sets-title" data-reveal>Her latest sets</h2>
+      <p class="mono" data-reveal style="--i:1">Newest first. Select one to see it.</p>
+    </div>
+    <ol class="stack" id="stack"></ol>
+  </section>
+
+  <section class="print" id="print" aria-labelledby="print-title">
+    <h2 class="head" id="print-title" data-reveal>In print</h2>
+    <div class="print-band" id="print-band" data-reveal style="--i:1">
+      <figure class="print-panel" style="--g:5" tabindex="0">
+        <img src="../assets/photos/web/2020-etsy-calendar-3-800.webp" srcset="../assets/photos/web/2020-etsy-calendar-3-800.webp 566w, ../assets/photos/web/2020-etsy-calendar-3-1600.webp 794w" sizes="(min-width: 48em) 42vw, 100vw" width="794" height="1123" alt="Cover of her 2020 cosplay calendar" loading="lazy">
+        <figcaption class="print-title">Printed calendars</figcaption>
+      </figure>
+      <figure class="print-panel" style="--g:2" tabindex="0"><img src="../assets/photos/web/vgtimes-2023-04-triss-1-800.webp" width="640" height="800" alt="Irina Meier as Triss Merigold in a tooled leather bodice, by a candle sconce in a tavern" loading="lazy" style="object-position:50% 25%"></figure>
+      <figure class="print-panel" style="--g:3" tabindex="0"><img src="../assets/photos/web/2026-09-shani-theme-800.webp" width="640" height="800" alt="Irina Meier as Shani from The Witcher 3, in a candlelit tavern holding a wooden tankard" loading="lazy" style="object-position:50% 30%"></figure>
+      <figure class="print-panel" style="--g:2" tabindex="0"><img src="../assets/photos/web/vgtimes-2025-02-karlach-800.webp" width="640" height="800" alt="Irina Meier as Karlach from Baldur's Gate 3, with red skin and curled horns, holding a flame beside a bonfire" loading="lazy" style="object-position:50% 25%"></figure>
+    </div>
+    <div class="print-notes" data-reveal style="--i:2">
+      <p class="lead">Her 2027 Wall Calendars and UNIT NO.2, her hardcover photobook, have just launched. Patrons get up to 30% off.</p>
+      <p class="small muted">Shown: the cover of her 2020 calendar, and three of her photographs. Signed prints and postcards are in her Etsy shop.</p>
+      <p class="links"><a class="button" href="https://www.patreon.com/irinemeier">Calendars and photobook</a><a class="u" href="https://www.etsy.com/shop/IrinaMeierStore">Her Etsy shop</a></p>
+    </div>
+  </section>
+
+  <section class="archive" id="archive" aria-labelledby="arch-title">
+    <div class="arch-top">
+      <h2 class="head" id="arch-title" data-reveal>Every character</h2>
+      <p class="mono" id="arch-count" aria-live="polite"></p>
+    </div>
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Show characters from"></div>
+      <div class="chips" role="group" aria-label="Layout">
+        <button class="chip" type="button" data-view="grid" aria-pressed="true">Grid</button>
+        <button class="chip" type="button" data-view="list" aria-pressed="false">List</button>
+      </div>
+    </div>
+    <ol class="arch" id="arch" data-view="grid"></ol>
+  </section>
+
+  <section class="press" aria-labelledby="press-title">
+    <h2 class="sr-only" id="press-title">In the press</h2>
+    <div class="marquee" aria-hidden="true"><div class="track" id="track"></div><div class="track" id="track-2"></div></div>
+    <ul class="press-list small" id="press-list"></ul>
+  </section>
+</main>
+
+<dialog class="story" id="story" aria-labelledby="story-name">
+  <div class="story-in">
+    <figure class="story-pic"><img id="story-img" src="../assets/photos/web/vgtimes-2026-10-talia-yang-800.webp" alt="Irina Meier as Talia Yang from Cyberpunk: Edgerunners, with long pink hair and a black face mask under blue and pink neon tubes" width="640" height="800" loading="lazy"></figure>
+    <div class="story-copy">
+      <p class="mono" id="story-meta"></p>
+      <h2 id="story-name"></h2>
+      <p id="story-alt"></p>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="small muted">Two or three photos of each set go public. The full set is for her members on Patreon.</p>
+      <p class="story-act"><a class="button" href="https://www.patreon.com/irinemeier">See her sets on Patreon</a><button class="back-btn u" type="button" id="story-close">Back</button></p>
+    </div>
+  </div>
+</dialog>
+
+<div class="bubble" id="bubble" aria-hidden="true">View set</div>
+
+<footer class="foot" id="contact">
+  <p class="mono" data-reveal>Bookings, shoots, appearances and collaborations</p>
+  <a class="mail" href="mailto:booking@irinameier.com?subject=Booking%20enquiry" data-reveal style="--i:1">booking@<wbr>irinameier.com</a>
+  <div class="foot-row" data-reveal style="--i:2">
+    <p class="mono" id="la">Her sets close at 23:59 Los Angeles time on the last day of each month.</p>
+    <p class="socials"><a class="u" href="https://www.instagram.com/irine_meier/">Instagram</a><a class="u" href="https://www.patreon.com/irinemeier">Patreon</a><a class="u" href="https://www.etsy.com/shop/IrinaMeierStore">Etsy</a><a class="u" href="https://www.youtube.com/channel/UC84Q7fDP_ICrpojUSs4_nDA">YouTube</a></p>
+  </div>
+  <p class="credit small">Concept preview. Photos are publicly available images of Irina Meier, used until she supplies or approves originals. Where each one came from is listed in <a class="u" href="../SOURCES.csv">SOURCES.csv</a>.</p>
+  <p class="legal small"><span>&copy; 2026 Irina Meier</span><a class="u" href="#top">Back to top</a></p>
+</footer>
+
+<script src="../shared/content.js"></script>
+<script>
+(() => {
+  const IM = window.IM, P = '../assets/photos/web/';
+  const byId = Object.fromEntries(IM.looks.map((l) => [l.id, l]));
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, '0');
+  const clamp01 = (x) => Math.min(1, Math.max(0, x));
+  const fit = (o, side) => { const k = Math.min(1, side / Math.max(o.w, o.h)); return [Math.round(o.w * k), Math.round(o.h * k)]; };
+  const from = (l) => (l.confirmed === false ? (l.from === 'Character to confirm' ? '' : `${l.from}, to confirm`) : l.from);
+  const sub = (l) => [from(l), l.when].filter(Boolean).join(', ');
+  const year = (l) => (l.when.match(/\d{4}/) || [''])[0];
+  const pic = (o, side, extra = '') => { const [w, h] = fit(o, side); return `<img src="${P}${o.img}-${side}.webp" width="${w}" height="${h}" alt="" decoding="async"${extra}>`; };
+  /* where the photo sits in its frame: focus point, plus a zoom onto her half of a composite */
+  const place = (o) => ` style="object-position:${o.focus || '50% 25%'}${o.zoom ? `;transform:scale(${o.zoom});transform-origin:${o.zoomAt}` : ''}"`;
+
+  /* ---------- the ring ---------- */
+  const RING = ['talia', 'shani', 'daenerys', 'blazer', 'boa', 'karlach', 'triss', 'nami', 'widow', 'december'];
+  const N = RING.length, STEP = 360 / N;
+  const ring = $('ring');
+  ring.innerHTML = RING.map((id, k) => {
+    const l = byId[id];
+    return `<button class="card" type="button" data-id="${id}" style="--a:${k * STEP}deg" aria-label="${l.name}${from(l) ? `, ${from(l)}` : ''}"><span class="face front">${pic(l, 800, place(l))}</span><span class="face back"><span>${pad(k + 1)}</span></span></button>`;
+  }).join('');
+  const cards = [...ring.children];
+  $('now-of').textContent = pad(N);
+  const now = $('now');
+  let front = 0;
+  const setFront = (k) => {
+    if (k === front && cards[k].classList.contains('is-front')) return;
+    front = k;
+    cards.forEach((c, i) => c.classList.toggle('is-front', i === k));
+    const l = byId[RING[k]];
+    now.classList.add('swap');
+    setTimeout(() => { $('now-no').textContent = pad(k + 1); $('now-name').textContent = l.name; $('now-from').textContent = sub(l); now.classList.remove('swap'); }, reduce ? 0 : 160);
+  };
+  const frontOf = (deg) => ((Math.round(-deg / STEP) % N) + N) % N;
+  const sizeRing = () => {
+    const cw = Math.round(Math.min(236, Math.max(116, innerWidth * 0.145)));
+    ring.style.setProperty('--cw', `${cw}px`);
+    ring.style.setProperty('--r', `${Math.round(cw / 2 / Math.tan(Math.PI / N) * 1.12)}px`);
+  };
+  sizeRing(); addEventListener('resize', sizeRing);
+
+  const select = $('top');
+  const progress = () => { const r = select.getBoundingClientRect(); return clamp01(-r.top / (r.height - innerHeight)); };
+  let turn = 0, idle = 0, hold = false, running = false, last = 0;
+  const target = () => -(progress() * 360 + idle);
+  /* bring card k to the front by the shortest way round */
+  const bring = (k) => { const d = ((k * STEP + target()) % 360 + 540) % 360 - 180; idle += d; };
+
+  /* ---------- specks drifting through the light ---------- */
+  const cv = $('specks'), cx = cv.getContext('2d');
+  let specks = [];
+  const sizeSpecks = () => {
+    const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = Math.round(w * d); cv.height = Math.round(h * d); cx.setTransform(d, 0, 0, d, 0, 0);
+    specks = Array.from({ length: w < 768 ? 36 : 72 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 0.6 + Math.random() * 1.6, v: 6 + Math.random() * 16, t: Math.random() * 6.283, c: Math.random() < 0.7 ? '255,61,177' : '56,186,239' }));
+  };
+  const drawSpecks = (dt) => {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    cx.clearRect(0, 0, w, h);
+    for (const s of specks) {
+      s.y -= s.v * dt; s.t += dt * 1.6;
+      if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
+      cx.fillStyle = `rgba(${s.c},${(0.2 + 0.45 * Math.sin(s.t) ** 2).toFixed(3)})`;
+      cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fill();
+    }
+  };
+
+  const loop = (t) => {
+    if (!running) return;
+    const dt = last ? Math.min(0.064, (t - last) / 1000) : 0; last = t;
+    if (!hold) idle += dt * 2.4;
+    turn += (target() - turn) * 0.09;
+    ring.style.transform = `rotateX(-7deg) rotateY(${turn.toFixed(3)}deg)`;
+    setFront(frontOf(turn));
+    drawSpecks(dt);
+    requestAnimationFrame(loop);
+  };
+  if (reduce) { root.classList.add('flat'); setFront(0); }
+  else {
+    sizeSpecks(); addEventListener('resize', sizeSpecks);
+    new IntersectionObserver((es) => { const vis = es[0].isIntersecting; if (vis && !running) { running = true; last = 0; requestAnimationFrame(loop); } else if (!vis) running = false; }).observe(select);
+    ring.addEventListener('focusin', (e) => { const c = e.target.closest('.card'); if (c) { hold = true; bring(cards.indexOf(c)); } });
+    ring.addEventListener('focusout', () => { hold = false; });
+    if (fine) { ring.addEventListener('pointerover', () => { hold = true; }); ring.addEventListener('pointerout', () => { hold = false; }); }
+  }
+  ring.addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) open(c.dataset.id); });
+  $('now-open').addEventListener('click', () => open(RING[front]));
+
+  /* ---------- the sentence lights up word by word ---------- */
+  const say = $('say');
+  let words = [];
+  if (!reduce) {
+    const HOT = new Set(['someone', 'new.']);
+    say.innerHTML = say.textContent.trim().split(/\s+/).map((w) => `<span class="w${HOT.has(w) ? ' hot' : ''}">${w}</span>`).join(' ');
+    words = [...say.children];
+  }
+  const sayUpdate = () => {
+    if (!words.length) return;
+    const r = say.parentElement.getBoundingClientRect();
+    const lit = Math.round(clamp01((innerHeight * 0.7 - r.top) / (r.height - innerHeight * 0.3)) * 1.25 * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i < lit));
+  };
+  addEventListener('scroll', sayUpdate, { passive: true }); sayUpdate();
+
+  /* ---------- this month: the live deadline (shared/content.js) ---------- */
+  const TZ = IM.tz;
+  let dl = IM.deadline();
+  const closesSay = () => {
+    const there = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long' }).format(dl);
+    const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const local = `${new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(dl)} at ${new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(dl)}`;
+    $('closes').textContent = `This month's set closes on ${there} at 23:59 US Pacific${here === TZ ? '' : `, which is ${local} where you are`}.`;
+  };
+  closesSay();
+  const tick = () => {
+    const t = new Date();
+    if (t >= dl) { dl = IM.deadline(t); closesSay(); }
+    const s = Math.max(0, Math.floor((dl - t) / 1000));
+    $('count').innerHTML = `<b>${Math.floor(s / 86400)}</b>d <b>${pad(Math.floor((s % 86400) / 3600))}</b>h <b>${pad(Math.floor((s % 3600) / 60))}</b>m <b>${pad(s % 60)}</b>s`;
+    $('month-title').textContent = s <= 48 * 3600 ? 'Final 48 hours' : 'The set closes in';
+    setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+  };
+  tick();
+  const la = () => { $('la').textContent = `It is ${new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date())} in Los Angeles. Her sets close there at 23:59 on the last day of each month.`; };
+  la(); setInterval(la, 30000);
+
+  /* ---------- her latest sets, stacking as you scroll ---------- */
+  const SETS = ['talia', 'shani', 'daenerys', 'blazer', 'boa', 'karlach'];
+  $('stack').innerHTML = SETS.map((id, i) => {
+    const l = byId[id], [w, h] = fit(l, 1600);
+    return `<li class="set" style="--i:${i}"><button class="set-card" type="button" data-id="${id}"><img src="${P}${l.img}-1600.webp" srcset="${P}${l.img}-800.webp ${fit(l, 800)[0]}w, ${P}${l.img}-1600.webp ${w}w" sizes="(min-width: 64em) 56vw, 100vw" width="${w}" height="${h}" alt="${l.alt}" loading="lazy" decoding="async"${place(l)}><span class="set-info"><span class="set-top"><span class="mono">${l.when}</span><span class="set-name">${l.name}</span><span class="muted">${from(l)}</span><span class="set-go">View the set</span></span><span class="set-no" aria-hidden="true">${pad(i + 1)}</span></span></button></li>`;
+  }).join('');
+  $('stack').addEventListener('click', (e) => { const c = e.target.closest('.set-card'); if (c) open(c.dataset.id); });
+  if (fine && !reduce) {
+    const bubble = $('bubble');
+    let bx = 0, by = 0, tx = 0, ty = 0, moving = false;
+    const follow = () => { bx += (tx - bx) * 0.2; by += (ty - by) * 0.2; bubble.style.translate = `${bx}px ${by}px`; if (Math.abs(tx - bx) + Math.abs(ty - by) > 0.5) requestAnimationFrame(follow); else moving = false; };
+    $('stack').addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; if (!bubble.classList.contains('on')) { bx = tx; by = ty; } bubble.classList.add('on'); if (!moving) { moving = true; requestAnimationFrame(follow); } });
+    $('stack').addEventListener('pointerleave', () => bubble.classList.remove('on'));
+  }
+
+  /* ---------- in print: where there is no hover, a tap widens a panel ---------- */
+  const band = $('print-band'), panels = [...band.querySelectorAll('.print-panel')];
+  const pick = (p) => panels.forEach((x) => x.classList.toggle('is-open', x === p));
+  if (!matchMedia('(hover: hover)').matches) {
+    pick(panels[0]);
+    band.addEventListener('click', (e) => { const p = e.target.closest('.print-panel'); if (p) pick(p); });
+  }
+
+  /* ---------- every character ---------- */
+  const GROUP = { 'The Witcher 3': 'The Witcher', 'The Witcher': 'The Witcher', 'One Piece': 'One Piece', 'Cyberpunk: Edgerunners Season 2': 'Cyberpunk', 'Game of Thrones': 'Game of Thrones', Marvel: 'Marvel and DC', DC: 'Marvel and DC', "Baldur's Gate 3": 'Games', Dispatch: 'Games', 'Tomb Raider': 'Games', 'Fan character': 'Games' };
+  const groupOf = (l) => GROUP[l.from] || 'Other looks';
+  const arch = $('arch');
+  arch.innerHTML = IM.looks.map((l, i) => `<li data-g="${groupOf(l)}"><button class="arch-item" type="button" data-id="${l.id}"><span class="arch-pic">${pic(l, 800, ` loading="lazy"${l.cutout ? ' class="cut"' : place(l)}`)}</span><span class="arch-cap mono"><span class="n">${pad(i + 1)}</span><span class="nm">${l.name}</span><span class="fr">${from(l) || 'Character to confirm'}</span><span class="yr">${year(l)}</span></span></button></li>`).join('');
+  arch.addEventListener('click', (e) => { const b = e.target.closest('.arch-item'); if (b) open(b.dataset.id); });
+  const items = [...arch.children];
+  const groups = ['All', ...['The Witcher', 'One Piece', 'Cyberpunk', 'Game of Thrones', 'Marvel and DC', 'Games', 'Other looks'].filter((g) => items.some((li) => li.dataset.g === g))];
+  $('chips').innerHTML = groups.map((g) => `<button class="chip" type="button" data-f="${g}" aria-pressed="${g === 'All'}">${g}<sup>${g === 'All' ? items.length : items.filter((li) => li.dataset.g === g).length}</sup></button>`).join('');
+  const filterTo = (g) => {
+    items.forEach((li) => { li.hidden = g !== 'All' && li.dataset.g !== g; });
+    $('chips').querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === g)));
+    const n = items.filter((li) => !li.hidden).length;
+    $('arch-count').textContent = `${n} ${n === 1 ? 'character' : 'characters'}${g === 'All' ? '' : `, ${g}`}`;
+  };
+  $('chips').addEventListener('click', (e) => { const c = e.target.closest('[data-f]'); if (c) filterTo(c.dataset.f); });
+  document.querySelector('.tools').addEventListener('click', (e) => {
+    const v = e.target.closest('[data-view]'); if (!v) return;
+    arch.dataset.view = v.dataset.view;
+    v.parentElement.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b === v)));
+  });
+  filterTo('All');
+
+  /* ---------- press ---------- */
+  const outlets = [...new Set(IM.press.map((p) => p.outlet))];
+  $('track').innerHTML = $('track-2').innerHTML = outlets.map((o) => `<span>${o}</span><i></i>`).join('');
+  $('press-list').innerHTML = IM.press.map((p) => `<li><a href="${p.href}"><span class="o mono">${p.outlet}</span><span class="about">${p.about}</span></a></li>`).join('');
+
+  /* ---------- the story of one character ---------- */
+  const dlg = $('story'), simg = $('story-img');
+  const show = (o) => {
+    const [w, h] = fit(o, 1600);
+    simg.src = `${P}${o.img}-1600.webp`; simg.width = w; simg.height = h; simg.alt = o.alt;
+    $('story-alt').textContent = `${o.alt}.${o.mark ? ` ${o.mark}.` : ''}`;
+  };
+  function open(id) {
+    const l = byId[id], all = [l, ...(l.more || [])];
+    $('story-name').textContent = l.name;
+    $('story-meta').textContent = sub(l) || 'Character to confirm';
+    $('thumbs').innerHTML = all.length > 1 ? all.map((o, i) => `<button type="button" data-k="${i}" aria-pressed="${i === 0}" aria-label="Photo ${i + 1} of ${all.length}">${pic(o, 800, ` style="object-position:${o.focus || '50% 25%'}"`)}</button>`).join('') : '';
+    $('thumbs').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; show(all[+b.dataset.k]); $('thumbs').querySelectorAll('[data-k]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); };
+    show(l);
+    if (!dlg.open) dlg.showModal();
+  }
+  $('story-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  /* ---------- reveal once on scroll ---------- */
+  const targets = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    targets.forEach((x) => io.observe(x));
+  } else targets.forEach((x) => x.classList.add('is-in'));
+
+  /* ---------- self-check: open the page with #selftest ---------- */
+  window.select = { RING, setFront, frontOf, bring, filterTo, open };
+  if (location.hash === '#selftest') {
+    console.assert(cards.length === 10 && RING.every((id) => byId[id] && !byId[id].cutout), 'ten photographs on the ring');
+    console.assert(frontOf(-3 * STEP) === 3 && frontOf(7 * STEP) === 3 && frontOf(0) === 0, 'the front card follows the turn both ways');
+    console.assert(document.querySelectorAll('#stack .set').length === SETS.length, 'every latest set has a card');
+    filterTo('One Piece');
+    console.assert(items.filter((li) => !li.hidden).length === 3, 'One Piece shows Nami, Nico Robin and Boa Hancock');
+    filterTo('All');
+    console.assert(items.filter((li) => !li.hidden).length === IM.looks.length, 'All shows every character');
+    console.assert(IM.deadline(new Date('2026-11-20T10:00:00Z')).toISOString() === '2026-12-01T07:59:00.000Z', 'the shared deadline matches the drop');
+    open('triss'); console.assert(dlg.open && $('thumbs').children.length === 3, 'a story shows every photo of the look'); dlg.close();
+    console.log('selftest done');
+  }
+})();
+</script>
+</body>
+</html>

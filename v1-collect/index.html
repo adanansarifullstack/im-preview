@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irina Meier: the collection</title>
+<meta name="description" content="Irina Meier is a model, professional cosplayer and performer. Turn her character cards over to collect them all.">
+<meta name="author" content="Adan Ansari">
+<link rel="icon" href="../assets/brand/favicon.ico">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #e1e3e7; --paper: #ffffff; --ink: #1f2b4d; --ink-2: #2c3b66; --muted: #4f566b; --accent: #f7941d;
+  --night: #05070a; --night-ink: #ffffff;
+  --font-display: 'Young Serif', Georgia, serif;
+  --font-text: 'Source Serif 4', Georgia, serif;
+  --step-small: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(1.9rem, 1rem + 3.4vw, 4rem);
+  --step-display: clamp(3.25rem, 13vw, 15rem);
+  --margin: clamp(12px, 1.6vw, 24px); --gap: 12px; --section: clamp(6rem, 12vw, 13rem); --r: 14px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1); --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --t-press: 140ms; --t-hover: 180ms; --t-reveal: 800ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-text); font-size: var(--step-body); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+::selection { background: var(--ink); color: var(--paper); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+.head { font-size: var(--step-head); line-height: 0.95; letter-spacing: -0.02em; }
+.lead { font-size: var(--step-lead); line-height: 1.3; }
+.small { font-size: var(--step-small); line-height: 1.45; }
+p { text-wrap: pretty; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease; }
+.button:active { transform: scale(0.97); }
+.link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.22em; text-decoration-thickness: 0.07em; transition: text-decoration-color var(--t-hover) ease; }
+@media (hover: hover) { .link:hover { text-decoration-color: currentColor; } .button:hover { background: var(--ink-2); } }
+
+/* ---------- hero: the card beside the room ---------- */
+.hero { display: grid; gap: var(--gap); padding: var(--margin); }
+.hero-photo { position: relative; order: -1; height: 48svh; border-radius: var(--r); overflow: hidden; background: var(--ink); }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; opacity: 0; transition: opacity 1600ms ease, transform 7000ms linear; }
+.hero-photo img.is-on { opacity: 1; }
+.hero-caption { position: absolute; left: 12px; top: 12px; background: var(--paper); color: var(--ink); padding: 8px 12px; font-size: var(--step-small); line-height: 1.3; }
+.hero-card { position: relative; z-index: 1; display: flex; flex-direction: column; margin: -24px var(--gap) 0; background: var(--paper); border-radius: var(--r); overflow: hidden; text-align: center; }
+.stripe { display: flex; height: 40px; flex: none; overflow: hidden; }
+.stripe i { flex: 0 0 28px; background: var(--ink); }
+.stripe i:nth-child(even) { background: var(--paper); }
+.hero-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px 28px; }
+.wordmark { font-family: var(--font-display); font-size: var(--step-lead); letter-spacing: -0.01em; }
+.hero h1 { margin-top: 20px; }
+.hero-body p { margin-top: 18px; max-width: 36ch; }
+.hero-body .button { margin-top: 28px; }
+.hero-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; padding: 0 20px 28px; font-size: var(--step-small); }
+@media (min-width: 64em) {
+  .hero { grid-template-columns: 1fr 1fr; height: 100svh; min-height: 640px; }
+  .hero-photo { order: 2; height: auto; }
+  .hero-card { margin: 0; }
+  .stripe { height: 56px; }
+  .hero-caption { top: auto; bottom: 16px; left: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) { .hero-photo img.is-on { transform: scale(1.05); } }
+
+/* ---------- the collection ---------- */
+.collection { padding: var(--section) var(--margin); }
+.collection-head { display: grid; gap: 16px 48px; margin-bottom: 40px; }
+.counter { font-size: var(--step-lead); white-space: nowrap; }
+.counter b { font-family: var(--font-display); font-weight: 400; font-size: var(--step-head); line-height: 0.9; font-variant-numeric: tabular-nums; margin-right: 0.12em; }
+.hint { max-width: 46ch; }
+.reset { margin-top: 6px; font-size: var(--step-small); text-decoration: underline; text-underline-offset: 0.2em; }
+.reset[hidden] { display: none; }
+@media (min-width: 64em) { .collection-head { grid-template-columns: auto 1fr auto; align-items: end; } }
+.binder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 8px; }
+@media (min-width: 48em) { .binder { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 12px; } }
+@media (min-width: 64em) { .binder { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.card { display: block; width: 100%; text-align: left; perspective: 1100px; --foil: 0.12; }
+.card[data-rarity="Gold"] { --foil: 0.2; }
+.card[data-rarity="Platinum"] { --foil: 0.28; }
+.card[data-rarity="Sapphire"] { --foil: 0.4; }
+.card[data-rarity="Diamond"] { --foil: 0.55; }
+.card[data-rarity="Legendary"] { --foil: 0.7; }
+.tilt { display: block; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform 500ms var(--ease-out); }
+.inner { display: block; position: relative; transform-style: preserve-3d; transition: transform 700ms var(--ease-in-out); }
+.card.is-flipped .inner { transform: rotateY(180deg); }
+.face { display: block; background: var(--paper); border-radius: var(--r); padding: 10px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.art { display: block; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ink); }
+.art img { width: 100%; height: 100%; object-fit: cover; }
+.art.cut img { object-fit: contain; object-position: 50% 100%; }
+/* Holographic foil: the material of a collectible card. Visible only under the pointer or as a sweep when a card turns. */
+.art::after { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; mix-blend-mode: color-dodge;
+  background: repeating-linear-gradient(115deg, #ff8a8a 0%, #ffe38a 7%, #8affb0 14%, #8ad8ff 21%, #c79aff 28%, #ff8a8a 35%); /* taste-skill-ignore: approved signature, foil exists only under the pointer */
+  background-size: 400% 400%; background-position: calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.5) * 100%); transition: opacity 300ms ease; }
+.strip { display: block; margin-top: 10px; padding: 12px; }
+.strip.p0 { background: var(--paper); color: var(--ink); padding-inline: 2px; }
+.strip.p1 { background: var(--ink); color: var(--paper); }
+.strip.p2 { background: var(--bg); color: var(--ink); }
+.strip.p3 { background: var(--night); color: var(--night-ink); }
+.nm { display: block; font-family: var(--font-display); font-size: var(--step-lead); line-height: 1.1; }
+.vals { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-top: 8px; font-size: var(--step-small); line-height: 1.35; font-variant-numeric: tabular-nums; }
+.vals .got { font-weight: 600; }
+.back { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; padding: clamp(14px, 1.6vw, 22px); overflow: hidden; }
+/* only the visible side exists for the pointer and for overlap checks; the swap happens mid-turn */
+.back, .front { transition: visibility 0s linear 350ms; }
+.back, .card.is-flipped .front { visibility: hidden; }
+.card.is-flipped .back { visibility: visible; }
+.b-name { font-family: var(--font-display); font-size: var(--step-lead); line-height: 1.1; padding-right: 88px; }
+.b-from { margin-top: 8px; }
+.b-rarity { margin-top: auto; font-family: var(--font-display); font-size: var(--step-head); line-height: 1; letter-spacing: -0.02em; }
+.b-text { margin-top: 14px; }
+.stamp { position: absolute; right: 16px; top: 18px; background: var(--accent); color: var(--ink); font-weight: 600; font-size: var(--step-small); padding: 6px 10px; transform: rotate(-6deg); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover .art::after { opacity: var(--foil); }
+  .card:hover .tilt { transition-duration: 90ms; }
+}
+.card.sweep .art::after { animation: sweep 1100ms var(--ease-out); }
+@keyframes sweep { 0% { opacity: var(--foil); background-position: 0% 0%; } 100% { opacity: 0; background-position: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { .inner, .tilt, .back, .front { transition: none; } .card.sweep .art::after { animation: none; } }
+
+.legend .face { background: var(--night); color: var(--night-ink); }
+.legend .art { background: var(--night); }
+.legend .art img { opacity: 0; transition: opacity 900ms ease; }
+.legend .lock { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 18px; text-align: center; transition: opacity 500ms ease; }
+.legend .lock b { font-family: var(--font-display); font-weight: 400; font-size: var(--step-head); line-height: 1; }
+.legend.is-unlocked .face { background: var(--paper); color: var(--ink); }
+.legend.is-unlocked .art img { opacity: 1; }
+.legend.is-unlocked .lock { opacity: 0; }
+.legend .vals a { font-weight: 600; }
+
+/* ---------- tiers: the ticket ---------- */
+.tiers { background: var(--night); color: var(--night-ink); padding: var(--section) var(--margin); }
+.ticket { display: grid; max-width: 1120px; margin: 0 auto; background: var(--paper); color: var(--ink); border-radius: var(--r); }
+.t-main { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(24px, 3vw, 44px); }
+.t-lines { display: grid; gap: 10px 32px; }
+.t-lines b { font-weight: 600; }
+.t-stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; padding-top: 48px; border-top: 6px dotted var(--night); }
+.t-stub .big { display: block; font-family: var(--font-display); font-size: var(--step-display); line-height: 0.85; letter-spacing: -0.03em; }
+.t-stub .button { width: 100%; min-height: 56px; margin-top: 20px; border-radius: 0 0 var(--r) var(--r); }
+.notch { position: absolute; width: 28px; height: 28px; border-radius: 50%; background: var(--night); }
+.notch.a { left: -14px; top: -17px; } .notch.b { right: -14px; top: -17px; }
+.tiers-note { max-width: 62ch; margin: 40px auto 0; }
+@media (min-width: 64em) {
+  .ticket { grid-template-columns: 7fr 3fr; aspect-ratio: 2.3 / 1; }
+  .t-lines { grid-template-columns: 1fr 1fr; }
+  .t-stub { border-top: 0; border-left: 6px dotted var(--night); padding-top: clamp(24px, 3vw, 44px); }
+  .t-stub .button { border-radius: 0 0 var(--r) 0; }
+  .notch.a { left: -17px; top: -14px; } .notch.b { left: -17px; right: auto; top: auto; bottom: -14px; }
+  .tiers-note { margin-left: max(0px, calc((100% - 1120px) / 2)); }
+}
+
+/* ---------- sets: the printed sheet ---------- */
+.sets { position: relative; padding: var(--section) 10px; background: var(--ink); }
+.sets > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; }
+/* the sheet's scalloped top and bottom edges are cut with a mask of small SVG tiles */
+.sheet { --scal-t: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath d='M0 0H3A8 8 0 0 0 19 0H22V11H0Z'/%3E%3C/svg%3E");
+  --scal-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath d='M0 11H3A8 8 0 0 1 19 11H22V0H0Z'/%3E%3C/svg%3E");
+  --solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8'/%3E%3C/svg%3E");
+  position: relative; max-width: 640px; margin: 0 auto; background: var(--paper); padding: 64px clamp(20px, 6vw, 64px); text-align: center;
+  -webkit-mask-image: var(--scal-t), var(--solid), var(--scal-b); mask-image: var(--scal-t), var(--solid), var(--scal-b);
+  -webkit-mask-position: left top, left 11px, left bottom; mask-position: left top, left 11px, left bottom;
+  -webkit-mask-size: 22px 11px, 100% calc(100% - 22px), 22px 11px; mask-size: 22px 11px, 100% calc(100% - 22px), 22px 11px;
+  -webkit-mask-repeat: repeat-x, no-repeat, repeat-x; mask-repeat: repeat-x, no-repeat, repeat-x; }
+@media (min-width: 64em) { .sets { display: flex; justify-content: flex-start; padding-inline: 8vw 0; } .sheet { margin: 0; flex: 0 0 640px; } }
+.sheet-note { margin: 12px auto 0; max-width: 40ch; }
+.grp { margin-top: 56px; }
+.grp h3 { font-size: var(--step-lead); }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; max-width: 420px; margin: 16px auto 0; text-align: left; }
+.item .when { text-align: right; font-variant-numeric: tabular-nums; }
+.item .from { grid-column: 1 / -1; font-size: var(--step-small); color: var(--muted); }
+.hours { margin-top: 56px; }
+
+/* ---------- shop: square plate ---------- */
+.shop { display: grid; background: var(--paper); }
+.plate { display: flex; flex-direction: column; justify-content: center; padding: 40px var(--margin) 0; }
+.plate .sq { aspect-ratio: 1; overflow: hidden; background: var(--bg); }
+.plate .sq img { width: 100%; height: 100%; object-fit: cover; transition: opacity 400ms ease; }
+.plate figcaption { margin-top: 12px; }
+.shop-side { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 40px var(--margin); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.tab { color: var(--muted); padding: 4px 0; transition: color var(--t-hover) ease; }
+.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 2px; }
+.shop-copy p { margin-top: 24px; max-width: 34ch; }
+.cells { display: grid; grid-template-columns: 1fr; }
+.cell { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 16px; text-decoration: none; font-weight: 600; text-align: center; transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
+.cell:active { transform: scale(0.98); }
+.cell.ink { background: var(--ink); color: var(--paper); }
+.cell.tone { background: var(--bg); color: var(--ink); }
+@media (hover: hover) { .cell.ink:hover { background: var(--ink-2); } .cell.tone:hover { background: #d3d6db; } }
+@media (min-width: 64em) {
+  .shop { grid-template-columns: 1fr 1fr; min-height: 88svh; }
+  .plate { padding: 40px; }
+  .shop-side { padding: 40px 40px 40px 0; }
+  .cells { grid-template-columns: 1fr 1fr; }
+  .cell { min-height: 72px; }
+}
+
+/* ---------- press: the printed guest list ---------- */
+.press { background: var(--night); padding: var(--section) var(--margin) 0; height: clamp(720px, 96svh, 1040px); overflow: hidden; }
+.guest { width: 92%; aspect-ratio: 5 / 7; margin: 0 auto; background: var(--paper); color: var(--ink); transform: rotate(-1deg); padding: 28px; text-align: center; }
+.guest h2 { font-size: var(--step-lead); }
+.guest figure { margin-top: 24px; }
+.guest figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 38% 50%; }
+.names { margin-top: 28px; font-size: var(--step-lead); line-height: 1.7; }
+.names a { text-decoration: none; }
+.names a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.covered { margin: 24px auto 0; max-width: 44ch; }
+.covered li + li { margin-top: 6px; }
+@media (min-width: 64em) { .guest { width: min(56vw, 800px); padding: 56px; transform: rotate(-1.5deg); } }
+
+/* ---------- contact: visit card on a photograph ---------- */
+.contact { position: relative; display: flex; flex-direction: column; background: var(--ink); }
+.contact > img { width: 100%; height: 70svh; object-fit: cover; object-position: 66% 40%; }
+.visit { position: relative; margin: -80px 16px var(--section); background: var(--paper); border-radius: var(--r); padding: 32px 32px 0; overflow: hidden; }
+.visit p { margin-top: 12px; }
+.rows { margin-top: 20px; display: grid; gap: 8px; }
+.rows div { display: flex; justify-content: space-between; gap: 16px; }
+.rows dt { color: var(--muted); }
+.visit .button { display: flex; width: calc(100% + 64px); margin: 28px -32px 0; min-height: 56px; }
+@media (min-width: 64em) {
+  .contact { display: block; min-height: 100svh; }
+  .contact > img { position: absolute; inset: 0; height: 100%; }
+  .visit { width: 380px; margin: 0; position: absolute; top: 60px; left: 60px; }
+}
+
+/* ---------- footer: the back of the card ---------- */
+.foot { padding: clamp(80px, 10vw, 140px) var(--margin) var(--margin); overflow: hidden; }
+.postcard { position: relative; max-width: 1180px; margin: 0 auto; background: var(--paper); display: grid; gap: 40px; padding: 56px clamp(20px, 4vw, 56px) 24px; }
+.bumps { position: absolute; left: 0; right: 0; top: -22px; height: 22px; display: flex; overflow: hidden; }
+.bumps i { flex: 1 1 0; height: 44px; border-radius: 50%; background: var(--paper); }
+.bumps i:nth-child(n+7) { display: none; }
+.signoff p { margin-top: 16px; max-width: 40ch; }
+.address { display: grid; gap: 12px; align-content: start; font-size: var(--step-body); }
+.stampbox { position: absolute; right: 20px; top: 20px; width: 64px; padding: 6px; background: var(--bg); }
+.stampbox img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; object-position: 50% 100%; background: var(--ink); }
+.imprint { grid-column: 1 / -1; text-align: center; max-width: 80ch; margin: 8px auto 0; }
+.sign { margin-top: 40px; font-family: var(--font-display); font-size: var(--step-display); line-height: 0.8; letter-spacing: -0.035em; text-align: center; white-space: nowrap; }
+@media (min-width: 64em) {
+  .postcard { grid-template-columns: 1fr 1fr; min-height: 420px; padding-top: 72px; }
+  .bumps i:nth-child(n+7) { display: block; }
+  .stampbox { width: 88px; right: 32px; top: 32px; }
+  .address { padding-top: 120px; }
+}
+
+/* ---------- entrances (content stays visible without script) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-rise] { opacity: 0; transform: translateY(18px); animation: rise var(--t-reveal) var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
+  .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+  .js .guest[data-reveal] { transform: translateY(80px) rotate(-1.5deg); }
+  .js .guest[data-reveal].is-in { transform: rotate(-1.5deg); }
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" id="top" aria-label="Irina Meier">
+    <div class="hero-card">
+      <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-body">
+        <p class="wordmark" data-rise style="--i:0">Irina Meier</p>
+        <h1 class="head" data-rise style="--i:1">Your superhero,<br>in cards.</h1>
+        <p data-rise style="--i:2">Model, professional cosplayer and performer. <span data-total>20</span> of her characters are waiting to be collected.</p>
+        <a class="button" href="#collection" data-rise style="--i:3">Start collecting</a>
+      </div>
+      <nav class="hero-nav" aria-label="Sections">
+        <a class="link" href="#collection">Collection</a>
+        <a class="link" href="#tiers">Tiers</a>
+        <a class="link" href="#sets">Monthly sets</a>
+        <a class="link" href="#shop">Shop</a>
+        <a class="link" href="#contact">Contact</a>
+      </nav>
+    </div>
+    <figure class="hero-photo">
+      <img class="is-on" src="../assets/photos/web/2026-09-shani-theme-1600.webp" width="1280" height="1600" alt="Irina Meier as Shani from The Witcher 3, in a candlelit tavern" fetchpriority="high" data-cap="Shani, The Witcher 3">
+      <img src="../assets/photos/web/got-daenerys-theme-1600.webp" width="1280" height="1600" alt="Irina Meier as Daenerys Targaryen from Game of Thrones" loading="lazy" data-cap="Daenerys Targaryen, Game of Thrones">
+      <img src="../assets/photos/web/blonde-blazer-teaser-1600.webp" width="1280" height="1600" alt="Irina Meier as Blonde Blazer from Dispatch" loading="lazy" data-cap="Blonde Blazer, Dispatch">
+      <img src="../assets/photos/web/black-widow-theme-1600.webp" width="1067" height="1600" alt="Irina Meier as Black Widow from Marvel" loading="lazy" data-cap="Black Widow, Marvel">
+      <figcaption class="hero-caption" aria-live="off">Shani, The Witcher 3</figcaption>
+    </figure>
+  </section>
+
+  <section class="collection" id="collection" aria-labelledby="collection-title">
+    <div class="collection-head">
+      <h2 class="head" id="collection-title" data-reveal>The collection</h2>
+      <div data-reveal style="--i:1">
+        <p class="hint">Tap a card to turn it over. Every card you turn joins your collection, and this browser remembers it.</p>
+        <button class="reset" type="button" hidden>Start again</button>
+      </div>
+      <p class="counter" data-reveal style="--i:2" aria-live="polite"><b id="count">0</b>of <span data-total>20</span> collected</p>
+    </div>
+    <ol class="binder" id="binder"></ol>
+    <noscript><p>Turning cards needs JavaScript. Her full sets are on <a href="https://www.patreon.com/irinemeier">Patreon</a>.</p></noscript>
+  </section>
+
+  <section class="tiers" id="tiers" aria-labelledby="tiers-title">
+    <div class="ticket" data-reveal>
+      <div class="t-main">
+        <h2 class="head" id="tiers-title">One set a month</h2>
+        <ul class="t-lines" id="tier-lines"></ul>
+      </div>
+      <div class="t-stub">
+        <span class="notch a" aria-hidden="true"></span><span class="notch b" aria-hidden="true"></span>
+        <p><span class="big">6</span>Patreon tiers</p>
+        <a class="button" href="https://www.patreon.com/irinemeier">Join on Patreon</a>
+      </div>
+    </div>
+    <p class="tiers-note" data-reveal style="--i:1" id="tiers-note"></p>
+  </section>
+
+  <section class="sets" id="sets" aria-labelledby="sets-title">
+    <img src="../assets/photos/web/cog-2021-im9-1600.webp" width="1280" height="1600" alt="Irina Meier with long red hair in a linen dress beside a fence, geese behind her" loading="lazy">
+    <div class="sheet" data-reveal>
+      <h2 class="head" id="sets-title">The monthly sets</h2>
+      <p class="sheet-note small" id="sets-note"></p>
+      <div id="set-groups"></div>
+      <p class="hours small" id="sets-hours"></p>
+    </div>
+  </section>
+
+  <section class="shop" id="shop" aria-labelledby="shop-title">
+    <figure class="plate" data-reveal>
+      <div class="sq"><img id="shop-img" src="../assets/photos/web/2020-etsy-calendar-3-800.webp" width="566" height="800" alt="Cover of her 2020 cosplay calendar" loading="lazy"></div>
+      <figcaption class="small" id="shop-cap">Shown: her 2020 calendar.</figcaption>
+    </figure>
+    <div class="shop-side">
+      <div class="tabs" role="tablist" aria-label="Shop" data-reveal style="--i:1">
+        <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="shop-copy" data-k="0">Calendars</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="shop-copy" data-k="1">Photobook</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="shop-copy" data-k="2">Prints</button>
+      </div>
+      <div class="shop-copy" id="shop-copy" role="tabpanel" data-reveal style="--i:2">
+        <h2 class="head" id="shop-title">2027 Wall Calendars</h2>
+        <p id="shop-text">Just launched. Patrons get up to 30% off.</p>
+      </div>
+      <div class="cells" data-reveal style="--i:3">
+        <a class="cell ink" href="https://www.patreon.com/irinemeier">See it on Patreon</a>
+        <a class="cell tone" href="https://www.etsy.com/shop/IrinaMeierStore">Visit her Etsy shop</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="press" id="press" aria-labelledby="press-title">
+    <div class="guest" data-reveal>
+      <h2 id="press-title">In the press</h2>
+      <figure><img src="../assets/photos/web/cog-2021-featured-1600.webp" width="890" height="520" alt="Irina Meier as Lara Croft, crawling along a sandy ridge" loading="lazy"></figure>
+      <p class="names" id="press-names"></p>
+      <ul class="covered" id="press-list"></ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <img src="../assets/photos/web/cog-2021-im15-1600.webp" width="1200" height="800" alt="Irina Meier in a steampunk corset beside a vintage typewriter. Photo by Aleksey Vododokhov" loading="lazy">
+    <div class="visit" data-reveal>
+      <h2 class="lead" id="contact-title">Book Irina</h2>
+      <p>Shoots, appearances and collaborations.</p>
+      <p><a class="link" href="mailto:booking@irinameier.com">booking@irinameier.com</a></p>
+      <dl class="rows">
+        <div><dt>Instagram</dt><dd><a class="link" href="https://www.instagram.com/irine_meier/">@irine_meier</a></dd></div>
+        <div><dt>Patreon</dt><dd><a class="link" href="https://www.patreon.com/irinemeier">irinemeier</a></dd></div>
+        <div><dt>YouTube</dt><dd><a class="link" href="https://www.youtube.com/channel/UC84Q7fDP_ICrpojUSs4_nDA">Her channel</a></dd></div>
+      </dl>
+      <a class="button" href="mailto:booking@irinameier.com?subject=Booking%20enquiry">Write to her</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="postcard" data-reveal>
+    <div class="bumps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="signoff">
+      <h2 class="head">Until next month.</h2>
+      <p>A new set lands on her Patreon every month. Your cards stay in this browser, so come back and finish the collection.</p>
+    </div>
+    <div class="address">
+      <a class="link" href="mailto:booking@irinameier.com">booking@irinameier.com</a>
+      <a class="link" href="https://www.instagram.com/irine_meier/">Instagram</a>
+      <a class="link" href="https://www.patreon.com/irinemeier">Patreon</a>
+      <a class="link" href="https://www.etsy.com/shop/IrinaMeierStore">Etsy shop</a>
+    </div>
+    <div class="stampbox" aria-hidden="true"><img src="../assets/photos/web/2020-cutout-just-me-800.webp" width="375" height="550" alt="" loading="lazy"></div>
+    <p class="imprint small">&copy; 2026 Irina Meier. Concept preview. Photos are publicly available images of Irina Meier, used until she supplies or approves originals. Card designs are original.</p>
+  </div>
+  <p class="sign" aria-hidden="true">Irina Meier</p>
+</footer>
+
+<script src="../shared/content.js"></script>
+<script>
+(() => {
+  const IM = window.IM, P = '../assets/photos/web/';
+  const byId = Object.fromEntries(IM.looks.map((l) => [l.id, l]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const w800 = (l) => Math.round(l.w * Math.min(1, 800 / Math.max(l.w, l.h)));
+  const img = (l, sizes) => l.cutout
+    ? `<img src="${P}${l.img}-800.webp" width="${l.w}" height="${l.h}" alt="${l.alt}" loading="lazy">`
+    : `<img src="${P}${l.img}-800.webp" srcset="${P}${l.img}-800.webp ${w800(l)}w, ${P}${l.img}-1600.webp ${l.w}w" sizes="${sizes}" width="${l.w}" height="${l.h}" alt="${l.alt}"${l.focus ? ` style="object-position:${l.focus}"` : ''} loading="lazy">`;
+  const year = (l) => (l.when.match(/\d{4}(-\d{2})?/) || [''])[0];
+
+  /* ---------- the binder ---------- */
+  const ORDER = ['talia', 'shani', 'harley', 'blazer', 'lara', 'mera', 'daenerys', 'nami', 'warrior', 'widow', 'triss', 'december', 'steampunk', 'blackcat', 'karlach', 'boa', 'polka', 'robin', 'tape', 'ciri'];
+  const SEQ = [0, 1, 2, 3, 1, 0, 3, 2, 2, 3, 0, 1, 3, 2, 1, 0];
+  const SIZES = '(min-width: 64em) 24vw, (min-width: 48em) 32vw, 48vw';
+  const binder = document.getElementById('binder');
+  const cardHTML = (l, i) => `
+    <li data-reveal style="--i:${i % 4}">
+      <button class="card" type="button" data-id="${l.id}" data-rarity="${l.rarity}" aria-pressed="false">
+        <span class="tilt"><span class="inner">
+          <span class="face front">
+            <span class="art${l.cutout ? ' cut' : ''}">${img(l, SIZES)}</span>
+            <span class="strip p${SEQ[i % SEQ.length]}"><span class="nm">${l.name}</span>
+              <span class="vals">${[l.rarity, l.confirmed === false ? '' : l.from, year(l)].filter(Boolean).map((v) => `<span>${v}</span>`).join('')}</span></span>
+          </span>
+          <span class="face back" aria-hidden="true">
+            <span class="b-name">${l.name}</span>
+            <span class="b-from small">${[l.confirmed === false ? '' : l.from, l.when].filter(Boolean).join(', ')}</span>
+            <span class="b-rarity">${l.rarity}</span>
+            <span class="b-text small">A ${l.rarity} card, named after her Patreon tier.${l.mark ? ` ${l.mark}.` : ''}${l.confirmed === false ? ' Character name to confirm with her.' : ''}</span>
+            <span class="stamp">Collected</span>
+          </span>
+        </span></span>
+      </button>
+    </li>`;
+  const ev = byId.evening;
+  binder.innerHTML = ORDER.map((id, i) => cardHTML(byId[id], i)).join('') + `
+    <li data-reveal style="--i:3">
+      <article class="card legend" id="legend" data-rarity="Legendary">
+        <span class="tilt"><span class="inner"><span class="face front">
+          <span class="art">${img(ev, SIZES)}<span class="lock"><b>Legendary</b><span class="small">Collect all ${ORDER.length} and this card turns over.</span></span></span>
+          <span class="strip p3"><span class="nm" id="legend-name">Legendary</span><span class="vals" id="legend-vals"><span>Locked</span></span></span>
+        </span></span></span>
+      </article>
+    </li>`;
+
+  /* ---------- collecting ---------- */
+  const KEY = 'im.v1.collected', TOTAL = ORDER.length;
+  document.querySelectorAll('[data-total]').forEach((e) => { e.textContent = TOTAL; });
+  const collect = (list, id) => { const s = new Set(list); if (ORDER.includes(id)) s.add(id); return [...s]; };
+  let got = [];
+  try { got = JSON.parse(localStorage.getItem(KEY) || '[]').filter((id) => ORDER.includes(id)); } catch (e) { got = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (e) { /* private window: the collection lasts for this visit */ } };
+  const countEl = document.getElementById('count'), resetBtn = document.querySelector('.reset'), legend = document.getElementById('legend');
+  const render = () => {
+    countEl.textContent = got.length;
+    resetBtn.hidden = got.length === 0;
+    binder.querySelectorAll('button.card').forEach((c) => {
+      const l = byId[c.dataset.id], has = got.includes(l.id), vals = c.querySelector('.vals');
+      c.setAttribute('aria-label', `${l.name}, ${l.rarity} card${has ? ', collected' : ''}. ${c.classList.contains('is-flipped') ? 'Showing the back.' : 'Turn it over.'}`);
+      let mark = vals.querySelector('.got');
+      if (has && !mark) vals.insertAdjacentHTML('beforeend', '<span class="got">Collected</span>');
+      if (!has && mark) mark.remove();
+    });
+    const open = got.length >= TOTAL;
+    if (open !== legend.classList.contains('is-unlocked')) {
+      legend.classList.toggle('is-unlocked', open);
+      document.getElementById('legend-name').textContent = open ? 'Irina Meier' : 'Legendary';
+      document.getElementById('legend-vals').innerHTML = open
+        ? '<span>Legendary, no costume</span><a class="link" href="https://www.patreon.com/irinemeier">The full sets on Patreon</a>'
+        : '<span>Locked</span>';
+      if (open && !reduce) { legend.classList.remove('sweep'); void legend.offsetWidth; legend.classList.add('sweep'); }
+    }
+  };
+  binder.addEventListener('click', (e) => {
+    const c = e.target.closest('button.card');
+    if (!c) return;
+    const flipped = c.classList.toggle('is-flipped');
+    c.setAttribute('aria-pressed', String(flipped));
+    if (!reduce) { c.classList.remove('sweep'); void c.offsetWidth; c.classList.add('sweep'); }
+    if (flipped) { got = collect(got, c.dataset.id); save(); }
+    render();
+  });
+  resetBtn.addEventListener('click', () => {
+    got = []; save();
+    binder.querySelectorAll('.is-flipped').forEach((c) => { c.classList.remove('is-flipped'); c.setAttribute('aria-pressed', 'false'); });
+    render();
+  });
+  render();
+
+  /* tilt and foil follow a mouse; touch gets the sweep when a card turns */
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    binder.addEventListener('pointermove', (e) => {
+      const c = e.target.closest('.card');
+      if (!c) return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', x.toFixed(3)); c.style.setProperty('--my', y.toFixed(3));
+      c.style.setProperty('--rx', ((0.5 - y) * 10).toFixed(2) + 'deg'); c.style.setProperty('--ry', ((x - 0.5) * 12).toFixed(2) + 'deg');
+    });
+    binder.addEventListener('pointerout', (e) => {
+      const c = e.target.closest('.card');
+      if (c && !c.contains(e.relatedTarget)) { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); }
+    });
+  }
+
+  /* ---------- tiers ---------- */
+  const tiers = [];
+  IM.patreon.tiers.forEach((t) => { const last = tiers[tiers.length - 1]; if (last && last.gets === t.gets) last.names.push(t.name); else tiers.push({ names: [t.name], gets: t.gets }); });
+  document.getElementById('tier-lines').innerHTML = tiers.map((t) => `<li><b>${t.names.join(' and ')}:</b> ${t.gets.charAt(0).toLowerCase() + t.gets.slice(1)}.</li>`).join('');
+  document.getElementById('tiers-note').textContent = `Patrons also get ${IM.patreon.perks.map((p) => p.charAt(0).toLowerCase() + p.slice(1)).join(', ').replace(/, ([^,]*)$/, ' and $1')}. ${IM.patreon.delivery} The card rarities above borrow her tier names.`;
+
+  /* ---------- monthly sets ---------- */
+  document.getElementById('sets-note').textContent = IM.patreon.rhythm;
+  document.getElementById('sets-hours').innerHTML = 'Each set closes on the last day of its month,<br>at 23:59, US Pacific time.';
+  const byYear = {};
+  IM.sets.forEach((s) => { const y = year(s); (byYear[y] = byYear[y] || []).push(s); });
+  const item = (name, right, sub) => `<li class="item"><span>${name}</span><span class="when">${right}</span>${sub ? `<span class="from">${sub}</span>` : ''}</li>`;
+  document.getElementById('set-groups').innerHTML = Object.keys(byYear).sort().reverse().map((y) => `
+    <div class="grp"><h3>${y}</h3><ul>${byYear[y].map((s) => item(s.name, s.when.replace(/\s*\d{4}/, ''), s.from)).join('')}</ul></div>`).join('') + `
+    <div class="grp"><h3>Also on her feed</h3><ul>${IM.feed.map((f) => item(f.name, f.note, '')).join('')}</ul></div>`;
+
+  /* ---------- shop tabs ---------- */
+  const PLATES = [
+    { img: '2020-etsy-calendar-3', w: 566, h: 800, alt: 'Cover of her 2020 cosplay calendar', cap: 'Shown: her 2020 calendar.' },
+    { img: 'cog-2021-im5', w: 640, h: 800, alt: byId.warrior.alt, cap: 'Shown: a 2021 photo from her portfolio, not the book cover.' },
+    { img: 'got-daenerys-theme', w: 640, h: 800, alt: byId.daenerys.alt, cap: 'Shown: Daenerys Targaryen, July 2026.' }
+  ];
+  const tabs = [...document.querySelectorAll('.tab')];
+  const shopImg = document.getElementById('shop-img');
+  const pick = (k) => {
+    tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === k)));
+    const s = IM.shop[k], p = PLATES[k];
+    document.getElementById('shop-title').textContent = s.name;
+    document.getElementById('shop-text').textContent = s.note;
+    document.getElementById('shop-cap').textContent = p.cap;
+    shopImg.src = `${P}${p.img}-800.webp`; shopImg.width = p.w; shopImg.height = p.h; shopImg.alt = p.alt;
+  };
+  tabs.forEach((t, i) => t.addEventListener('click', () => pick(i)));
+
+  /* ---------- press ---------- */
+  const outlets = [];
+  IM.press.forEach((p) => { if (!outlets.find((o) => o.outlet === p.outlet)) outlets.push(p); });
+  document.getElementById('press-names').innerHTML = outlets.map((p) => `<a href="${p.href}">${p.outlet}</a>`).join('&nbsp;&middot; ');
+  document.getElementById('press-list').innerHTML = IM.press.map((p) => `<li><a class="link" href="${p.href}">${p.outlet}</a>: ${p.about.charAt(0).toLowerCase() + p.about.slice(1)}</li>`).join('');
+
+  /* ---------- hero crossfade: the room changes ---------- */
+  const slides = [...document.querySelectorAll('.hero-photo img')], cap = document.querySelector('.hero-caption');
+  let k = 0, timer = 0;
+  const step = () => { slides[k].classList.remove('is-on'); k = (k + 1) % slides.length; slides[k].classList.add('is-on'); cap.textContent = slides[k].dataset.cap; };
+  const loop = () => { clearTimeout(timer); timer = setTimeout(() => { step(); loop(); }, 6000); };
+  if (!reduce && slides.length > 1) {
+    loop();
+    document.addEventListener('visibilitychange', () => { clearTimeout(timer); if (!document.hidden) loop(); });
+  }
+
+  /* ---------- reveal once on scroll ---------- */
+  const targets = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    targets.forEach((t) => io.observe(t));
+    addEventListener('load', () => setTimeout(() => targets.forEach((t) => { const r = t.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) t.classList.add('is-in'); }), 2500));
+  } else targets.forEach((t) => t.classList.add('is-in'));
+
+  /* ---------- self-check: open the page with #selftest ---------- */
+  if (location.hash === '#selftest') {
+    let s = collect([], 'shani'); s = collect(s, 'shani'); s = collect(s, 'not-a-card');
+    console.assert(s.length === 1, 'collect is idempotent and ignores unknown ids');
+    console.assert(ORDER.reduce((acc, id) => collect(acc, id), []).length === TOTAL, 'every card turns the legendary card');
+    console.assert(ORDER.every((id) => byId[id] && byId[id].rarity), 'every card has a look and a rarity');
+    console.log('selftest done');
+  }
+})();
+</script>
+</body>
+</html>
