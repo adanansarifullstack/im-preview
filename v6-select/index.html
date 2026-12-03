@@ -553,6 +553,8 @@ p { text-wrap: pretty; }
   const show = (o) => {
     const [w, h] = fit(o, 1600);
     simg.src = `${P}${o.img}-1600.webp`; simg.width = w; simg.height = h; simg.alt = o.alt;
+    /* a composite shows only her half, as in the other concepts */
+    Object.assign(simg.style, o.portraitOnly ? { aspectRatio: '4 / 5', objectFit: 'cover', objectPosition: o.focus } : { aspectRatio: '', objectFit: '', objectPosition: '' });
     $('story-alt').textContent = `${o.alt}.${o.mark ? ` ${o.mark}.` : ''}`;
   };
   function open(id) {
@@ -585,7 +587,7 @@ p { text-wrap: pretty; }
     filterTo('All');
     console.assert(items.filter((li) => !li.hidden).length === IM.looks.length, 'All shows every character');
     console.assert(IM.deadline(new Date('2026-11-20T10:00:00Z')).toISOString() === '2026-12-01T07:59:00.000Z', 'the shared deadline matches the drop');
-    open('triss'); console.assert(dlg.open && $('thumbs').children.length === 3, 'a story shows every photo of the look'); dlg.close();
+    open('triss'); console.assert(dlg.open && $('thumbs').children.length === 1 + byId.triss.more.length, 'a story shows every photo of the look'); dlg.close();
     console.log('selftest done');
   }
 })();

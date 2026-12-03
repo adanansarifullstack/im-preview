@@ -103,7 +103,9 @@ window.IM = {
       more: [
         { img: 'vgtimes-2023-04-triss-1', w: 720, h: 900, alt: 'Irina Meier as Triss Merigold in a tooled leather bodice, by a candle sconce in a tavern' },
         /* Dexerto's composite: she is the left half, the game character the right. Portrait frames only, so the crop stays on her. */
-        { img: 'dexerto-2020-triss-composite', w: 1280, h: 720, focus: '4% 50%', portraitOnly: true, alt: 'Close portrait of Irina Meier as Triss Merigold, with long auburn hair' }
+        { img: 'dexerto-2020-triss-composite', w: 1280, h: 720, focus: '4% 50%', portraitOnly: true, alt: 'Close portrait of Irina Meier as Triss Merigold, with long auburn hair' },
+        /* Dexerto, May 2020, credited to her Instagram: the game's Triss is the left half, she is the right. */
+        { img: 'dexerto-2020-05-triss-composite', w: 1600, h: 900, focus: '96% 30%', portraitOnly: true, alt: 'Irina Meier with long red hair in a white off-shoulder top printed with pink flowers, in a sunlit garden' }
       ] },
     { id: 'lara', name: 'Lara Croft', from: 'Tomb Raider', when: '2021', img: 'cog-2021-featured', w: 890, h: 520, rarity: 'Gold', focus: '38% 50%',
       alt: 'Irina Meier as Lara Croft, crawling along a sandy ridge' },
